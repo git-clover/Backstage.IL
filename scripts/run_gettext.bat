@@ -10,12 +10,12 @@ for %%a in (%*) do (
 )
 
 set "list_file=./localization/i18n/list.txt"
-set "pot_file=./localization/i18n/OrcaSlicer.pot"
+set "pot_file=./localization/i18n/Backstage.IL.pot"
 set "filtered_list=%TEMP%\orca_gettext_filtered_%RANDOM%_%RANDOM%.txt"
 set "missing_list=%TEMP%\orca_gettext_missing_%RANDOM%_%RANDOM%.txt"
 set "generated_root=%TEMP%\orca_gettext_generated_%RANDOM%_%RANDOM%"
 set "generated_i18n=%generated_root%\i18n"
-set "generated_pot=%generated_i18n%\OrcaSlicer.pot"
+set "generated_pot=%generated_i18n%\Backstage.IL.pot"
 set "has_sources=0"
 set "script_exit_code=0"
 
