@@ -1,9 +1,9 @@
 {
 	"name": "IDOLABS",
 	"url": "",
-	"version": "02.04.00.08",
+	"version": "02.04.00.10",
 	"force_update": "0",
-	"description": "IDOLABS configuration files",
+	"description": "Welcome to IDOLABS",
 	"machine_model_list": [
 		{
 			"name": "IL.X1C",
