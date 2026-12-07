@@ -497,7 +497,7 @@ TEST_CASE("The extra bridge layer under a stepped pyramid keeps the solid infill
     // its top shell over the sparse infill one step further in on every layer and bridges it there. The extra bridge layer
     // over each of those bridges used to drop the ring of solid infill, under two lines wide, between it and the edge of
     // the top shell, leaving holes about 0.5 mm wide all round. The settings that matter are those of the Bambu Lab P1S
-    // 0.20mm Standard process.
+    // 0.20 mm Standard process.
     auto config = DynamicPrintConfig::full_print_config();
     config.set_deserialize_strict({{"layer_height", 0.2},
                                    {"initial_layer_print_height", 0.2},
