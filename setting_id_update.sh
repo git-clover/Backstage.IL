@@ -18,18 +18,18 @@ if [ $execute = 1001485 ]; then
 			p1=$(echo "$file" | sed '' 's|resources/profiles/||g' | sed '' 's|/|{}|g' | sed '' 's|.json||g')
 			IFS="{}" read -r -a p2 <<< $p1
 			p3=$(python quickgen.py autopilot "${p2[0]}" "${p2[2]}" "${p2[-1]}")
-			printf "[$currentPOS/$fileCOUNT0] ${p2[0]} ${p2[2]} ${p2[-1]}"
+			printf "[$currentPOS/$fileCOUNT0] ${p2[0]} / ${p2[2]} / ${p2[-1]} |"
 			sed -E -i '' "s/^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}/g" "$file"
-			echo "\n$p3"
+			printf "\n$p3\n"
 		elif [ $bsd = 'gnu' ]; then
 			(( currentPOS++ ))
 			p1=$(printf "$file" | sed 's|resources/profiles/||g' | sed 's|/|{}|g' | sed 's|.json||g')
 			#echo $p1
 			IFS="{}" read -r -a p2 <<< "$p1"
 			p3=$(python3 quickgen.py autopilot "${p2[0]}" "${p2[2]}" "${p2[-1]}")
-			printf "[$currentPOS/$fileCOUNT0] ${p2[0]} ${p2[2]} ${p2[-1]}"
+			printf "[$currentPOS/$fileCOUNT0] ${p2[0]} / ${p2[2]} / ${p2[-1]} |"
 			sed -E -i "s|^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}|g" "$file"
-			echo "\n$p3"
+			printf "\n$p3\n"
 		else
 			echo "BSD and GNU has different sed builds. Specify your sed."
 			exit 1234
@@ -42,18 +42,18 @@ elif [ $execute = '1001485R' ]; then
 			p1=$(echo "$file" | sed '' 's|resources/profiles/||g' | sed '' 's|/|{}|g' | sed '' 's|.json||g')
 			IFS="{}" read -r -a p2 <<< $p1
 			p3=$(python quickgen.py autopilot "${p2[0]}" "${p2[2]}" "${p2[-1]}")
-			printf "[$currentPOS/$fileCOUNT1] ${p2[0]} ${p2[2]} ${p2[-1]}"
+			printf "[$currentPOS/$fileCOUNT1] ${p2[0]} / ${p2[2]} / ${p2[-1]} |"
 			sed -E -i '' "s/^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}/g" "$file"
-			echo "\n$p3"
+			printf "\n$p3\n"
 		elif [ $bsd = 'gnu' ]; then
 			(( currentPOS++ ))
 			p1=$(printf "$file" | sed 's|resources/profiles/||g' | sed 's|/|{}|g' | sed 's|.json||g')
 			#echo $p1
 			IFS="{}" read -r -a p2 <<< "$p1"
 			p3=$(python3 quickgen.py autopilot "${p2[0]}" "${p2[2]}" "${p2[-1]}")
-			printf "[$currentPOS/$fileCOUNT1] ${p2[0]} ${p2[2]} ${p2[-1]}"
+			printf "[$currentPOS/$fileCOUNT1] ${p2[0]} / ${p2[2]} / ${p2[-1]} |"
 			sed -E -i "s|^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}|g" "$file"
-			echo "\n$p3"
+			printf "\n$p3\n"
 		else
 			echo "BSD and GNU has different sed builds. Specify your sed."
 			exit 1234
