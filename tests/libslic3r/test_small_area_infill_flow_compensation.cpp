@@ -465,7 +465,7 @@ TEST_CASE("Curve numbers accept decimal commas signed values and scientific nota
 
 TEST_CASE("Curve numbers reject missing malformed and nonfinite input", "[SmallAreaInfillFlowCompensation][CurveModel]")
 {
-    const std::string input = GENERATE(as<std::string>{}, "", " ", "nan", "inf", "-inf", "1e9999", "+-1", "++1", "2mm", "1,2,3", "1.2.3");
+    const std::string input = GENERATE(as<std::string>{}, "", " ", "nan", "inf", "-inf", "1e9999", "+-1", "++1", "2 mm", "1,2,3", "1.2.3");
     double value;
     CHECK_FALSE(CurveModel::read_number(input, value));
 }

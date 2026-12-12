@@ -852,7 +852,7 @@ TEST_CASE("A sketch value reads a point or a comma as the decimal separator in a
 
 TEST_CASE("A sketch value refuses text that is not only a number", "[DesignSketchTool]")
 {
-    const char* text = GENERATE("", "abc", "12mm", "1.5.2");
+    const char* text = GENERATE("", "abc", "12 mm", "1.5.2");
     double value = 7.;
     CHECK_FALSE(SketchInlineEditor::parse_value(text, value));
     CHECK_THAT(value, WithinAbs(7., 1e-12));

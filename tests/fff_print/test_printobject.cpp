@@ -1075,7 +1075,7 @@ static FuzzySkinSlice slice_two_parts_one_painted(double xy_hole_compensation)
 
 TEST_CASE("Fuzzy skin painting drops XY size compensation", "[PrintObject][FuzzySkin][Regression]")
 {
-    // Enough to change the 10x10mm hole's area by far more than the margins checked below.
+    // Enough to change the 10x10 mm hole's area by far more than the margins checked below.
     const double hole_compensation = 0.3;
     // "none" is Painted only, where painting is the only source of fuzzy skin, and "all" is
     // Contour and hole, which is what painting forces a region to.

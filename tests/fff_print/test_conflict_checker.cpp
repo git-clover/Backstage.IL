@@ -81,7 +81,7 @@ TEST_CASE("Copies of an object printed over each other are reported as a path co
 
 TEST_CASE("Overlapping objects are reported at their lowest conflicting layer", "[ConflictChecker]")
 {
-    // Two 20mm cubes that overlap by 10mm cross each other's walls on every layer. The layers are checked in parallel,
+    // Two 20 mm cubes that overlap by 10 mm cross each other's walls on every layer. The layers are checked in parallel,
     // and the lowest of them is reported, whichever thread finds a conflict first.
     Print print;
     Model model;

@@ -54,7 +54,7 @@ objects = [{"path": stl, "count": 1, "filaments": [filament], "pos_x": [x], "pos
 plates = [{"plate_name": "p%d" % plate, "need_arrange": False, "objects": objects} for plate in (1, 2)]
 json.dump({"plates": plates}, open(out, "w"))
 EOF
-run project --load-settings "$PROFILES/machine/Flashforge Adventurer 5M 0.4 Nozzle.json;$PROFILES/process/0.20mm Standard @Flashforge AD5M 0.4 Nozzle.json" \
+run project --load-settings "$PROFILES/machine/Flashforge Adventurer 5M 0.4 Nozzle.json;$PROFILES/process/0.20 mm Standard @Flashforge AD5M 0.4 Nozzle.json" \
     --load-filaments "$PROFILES/filament/Generic PLA @Flashforge.json;$PROFILES/filament/Generic PLA @Flashforge.json" \
     --load-assemble-list "$WORK/assemble.json" --export-3mf project.3mf
 

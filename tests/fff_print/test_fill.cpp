@@ -656,7 +656,7 @@ TEST_CASE("Random infill rotation joints give the same angles on every slice", "
     };
 
     const std::vector<int> angles = slice_angles();
-    // A 10mm cube at 0.2mm layers.
+    // A 10 mm cube at 0.2 mm layers.
     REQUIRE(angles.size() == 50);
     REQUIRE(std::count(angles.begin(), angles.end(), -1) == 0);
     // Still random rather than one angle for all layers.

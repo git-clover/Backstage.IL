@@ -70,7 +70,7 @@ bool SketchInlineEditor::parse_value(const char* text, double& out)
     for (char& c : t)
         if (c == ',') c = '.';
     // Not std::strtod, which reads the decimal separator from the UI language's locale.
-    // `end` must reach the end of the field, so "12mm" is refused.
+    // `end` must reach the end of the field, so "12 mm" is refused.
     const char* b = t.c_str();
     char* end = nullptr;
     const double v = strtod_decimal_point(b, &end);

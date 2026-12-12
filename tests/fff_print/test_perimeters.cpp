@@ -443,7 +443,7 @@ Print &object_of_parts(Print &print, Model &model, const DynamicPrintConfig &con
     return print;
 }
 
-// A 40x20x5 block carrying a 40x40 plate, which overhangs the block by a 20mm shelf on one side. The first
+// A 40x20x5 block carrying a 40x40 plate, which overhangs the block by a 20 mm shelf on one side. The first
 // layer of the plate has a bottom surface over the shelf and none over the block.
 Print &block_with_shelf(Print &print, Model &model, const DynamicPrintConfig &config, double plate_height = 3.)
 {
@@ -484,7 +484,7 @@ double bridge_fill_inside(const Layer &layer, const ExPolygons &area)
     return unscale<double>(len);
 }
 
-// The bottom surface of a layer, less 1mm along the layer below, where the walls running on over it may reach.
+// The bottom surface of a layer, less 1 mm along the layer below, where the walls running on over it may reach.
 ExPolygons bottom_surface_core(const Layer &layer)
 {
     return diff_ex(layer.lslices, offset(layer.lower_layer->lslices, scaled<float>(1.)));
@@ -568,8 +568,8 @@ TEST_CASE("Only one wall on bottom surfaces needs a bottom shell", "[Perimeters]
     CHECK_THAT(shelf_perimeters_for(true), Catch::Matchers::WithinAbs(plain, 1.0));
 }
 
-// Each layer of an overhanging slope has a bottom surface, a strip as wide as the slope steps out per layer: 0.2mm
-// for a 45 degree slope at 0.2mm layers, narrower than the one wall threshold, so the slope keeps its walls.
+// Each layer of an overhanging slope has a bottom surface, a strip as wide as the slope steps out per layer: 0.2 mm
+// for a 45 degree slope at 0.2 mm layers, narrower than the one wall threshold, so the slope keeps its walls.
 TEST_CASE("Only one wall on bottom surfaces leaves the walls of an overhanging slope", "[Perimeters]")
 {
     const char *wall_generator = GENERATE("classic", "arachne");
@@ -621,7 +621,7 @@ double uncovered_area(const Layer &layer, const ExPolygons &area)
 
 } // namespace
 
-// The walls cut over the roof's bridge can reach past it onto the 1.5mm wall carrying it, and the fill has to take all
+// The walls cut over the roof's bridge can reach past it onto the 1.5 mm wall carrying it, and the fill has to take all
 // they leave: no part of the wall's top is left without an extrusion.
 TEST_CASE("Only one wall on bottom surfaces leaves no gap where it cuts the walls", "[Perimeters]")
 {
@@ -652,7 +652,7 @@ TEST_CASE("Bottom surface expansion grows a bridge over the part below it in the
     const std::string direction = GENERATE(as<std::string>{}, "inward_and_outward", "inward", "outward");
     CAPTURE(direction);
 
-    // Bridge infill on the first layer of the plate, more than 3mm inside the part below it.
+    // Bridge infill on the first layer of the plate, more than 3 mm inside the part below it.
     auto bridge_over_part_below = [](const Print &print) {
         const Layer *layer = layer_at(print, shelf_z);
         REQUIRE(layer != nullptr);
@@ -711,7 +711,7 @@ TEST_CASE("Bottom surface expansion never claims a top surface", "[Perimeters]")
     CHECK_THAT(max_difference(plain, expanded), Catch::Matchers::WithinAbs(0., 1.0));
 }
 
-// The bottom surface each layer of a 45 degree slope steps out by is a 0.2mm strip, narrower than two infill lines,
+// The bottom surface each layer of a 45 degree slope steps out by is a 0.2 mm strip, narrower than two infill lines,
 // so the expansion leaves it alone.
 TEST_CASE("Bottom surface expansion leaves the steps of an overhanging slope alone", "[Perimeters]")
 {

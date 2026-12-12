@@ -5200,7 +5200,7 @@ static std::string rename_identifier(const std::string& expr, const std::string&
             const std::string id = expr.substr(i, j - i);
             if (id == from) { out += to; changed = true; } else out += id;
             i = j;
-        } else if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '.') {   // a number, so `2e` or `10mm` is not an identifier
+        } else if (std::isdigit(static_cast<unsigned char>(ch)) || ch == '.') {   // a number, so `2e` or `10 mm` is not an identifier
             size_t j = i;
             while (j < expr.size() && (std::isdigit(static_cast<unsigned char>(expr[j])) || expr[j] == '.')) ++j;
             out += expr.substr(i, j - i);
