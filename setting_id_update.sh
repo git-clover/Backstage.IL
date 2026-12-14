@@ -2,58 +2,58 @@ bsd=$1
 execute=${2:-0}
 directory=$3
 
-# It runs in background. Compared to sd, it consumes less RAM
+# WIP: Full-auto filament_id
 
-# MIGRATION IN PROGRESS! Only rg-grep remains for further conversion
-
-fileCOUNT0=$(rg "\"setting_id\": \"[^\"]*\"" -g "!resources/profiles/BBL/" -l resources/profiles/"$directory" | wc -l)
-fileCOUNT1=$(rg "\"setting_id\": \"[^ mm]* mm[^\"]*\"" -g "!resources/profiles/BBL/" -l resources/profiles/"$directory" | wc -l)
+fileCOUNT0=$(find resources/profiles/"$directory" -path "./resources/profiles/BBL" -prune -o -type f -exec grep -Hnrl "\"setting_id\": \"[^\"]*\"" {} + | wc -l)
+fileCOUNT1=$(find resources/profiles/"$directory" -path "./resources/profiles/BBL" -prune -o -type f -exec grep -Hnrl "\"setting_id\": \"[^mm]*mm[^\"]*\"" {} + | wc -l)
 currentPOS=0
 
 # MAIN-LOOP
 if [ $execute = 1001485 ]; then
-	rg "\"setting_id\": \"[^\"]*\"" -g "!resources/profiles/BBL/" -l0 resources/profiles/"$directory" | while IFS= read -r -d '' file; do
+	grep -rlZ '"setting_id": "[^"]*"' "resources/profiles/$directory" | while IFS= read -r -d '' file; do
 		if [ $bsd = 'bsd' ]; then
 			(( currentPOS++ ))
-			p1=$(echo "$file" | sed '' 's|resources/profiles/||g' | sed '' 's|/|{}|g' | sed '' 's|.json||g')
+			p1=$(printf "$file" | sed "" "s|resources/profiles/||g" | sed "" "s|/|{}|g" | sed "" "s|.json||g")
+			pname=$(grep -E "^([[:blank:]]*)\"name\": \"[^\"]*\"" "$file" | sed -E "" "s|^([[:blank:]]*)\"name\": \"||g" | sed -E '' "s|\",||g" | tr -d '\r')
 			IFS="{}" read -r -a p2 <<< $p1
-			p3=$(python quickgen.py autopilot "${p2[0]}" "${p2[2]}" "${p2[-1]}")
-			printf "[$currentPOS/$fileCOUNT0] ${p2[0]} / ${p2[2]} / ${p2[-1]} |"
-			sed -E -i '' "s/^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}/g" "$file"
-			printf "\n$p3\n"
+			p3=$(python3 quickgen.py autopilot "${p2[0]}" "${p2[2]}" "$pname")
+			printf "[$currentPOS/$fileCOUNT0] ${p2[0]} / ${p2[2]} / $pname |\n"
+			sed -E -i '' "s|^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}|g" "$file"
+			printf "$p3\n"
 		elif [ $bsd = 'gnu' ]; then
 			(( currentPOS++ ))
-			p1=$(printf "$file" | sed 's|resources/profiles/||g' | sed 's|/|{}|g' | sed 's|.json||g')
-			#echo $p1
+			p1=$(printf "$file" | sed "s|resources/profiles/||g" | sed "s|/|{}|g" | sed "s|.json||g")
+			pname=$(grep -E "^([[:blank:]]*)\"name\": \"[^\"]*\"" "$file" | sed -E "s|^([[:blank:]]*)\"name\": \"||g" | sed -E "s|\",||g" | tr -d '\r')
 			IFS="{}" read -r -a p2 <<< "$p1"
-			p3=$(python3 quickgen.py autopilot "${p2[0]}" "${p2[2]}" "${p2[-1]}")
-			printf "[$currentPOS/$fileCOUNT0] ${p2[0]} / ${p2[2]} / ${p2[-1]} |"
+			p3=$(python3 quickgen.py autopilot "${p2[0]}" "${p2[2]}" "$pname")
+			printf "\r[$currentPOS/$fileCOUNT0] ${p2[0]} / ${p2[2]} / $pname |\n"
 			sed -E -i "s|^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}|g" "$file"
-			printf "\n$p3\n"
+			printf "$p3"
 		else
 			echo "BSD and GNU has different sed builds. Specify your sed."
 			exit 1234
 		fi
 		done
 elif [ $execute = '1001485R' ]; then
-	rg "\"setting_id\": \"[^mm]* mm[^\"]*\"" -g "!resources/profiles/BBL/" -l0 resources/profiles/"$directory" | while IFS= read -r -d '' file; do
+	grep -rlZ '"setting_id": "[^mm]*mm[^"]*"' "resources/profiles/$directory" | while IFS= read -r -d '' file; do
 		if [ $bsd = 'bsd' ]; then
 			(( currentPOS++ ))
-			p1=$(echo "$file" | sed '' 's|resources/profiles/||g' | sed '' 's|/|{}|g' | sed '' 's|.json||g')
+			p1=$(printf "$file" | sed "" "s|resources/profiles/||g" | sed "" "s|/|{}|g" | sed "" "s|.json||g")
 			IFS="{}" read -r -a p2 <<< $p1
-			p3=$(python quickgen.py autopilot "${p2[0]}" "${p2[2]}" "${p2[-1]}")
-			printf "[$currentPOS/$fileCOUNT1] ${p2[0]} / ${p2[2]} / ${p2[-1]} |"
-			sed -E -i '' "s/^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}/g" "$file"
-			printf "\n$p3\n"
+			pname=$(grep -E "^([[:blank:]]*)\"name\": \"[^\"]*\"" "$file" | sed -E '' "s|^([[:blank:]]*)\"name\": \"||g" | sed -E '' "s|\",||g" | tr -d '\r')
+			p3=$(python3 quickgen.py autopilot "${p2[0]}" "${p2[2]}" "$pname")
+			printf "[$currentPOS/$fileCOUNT1] ${p2[0]} / ${p2[2]} / $pname |\n"
+			sed -E -i '' "s|^([[:blank:]]*)\"setting_id\": \"[^mm]* mm[^\"]*\"|\1${p3}|g" "$file"
+			printf "$p3\n"
 		elif [ $bsd = 'gnu' ]; then
 			(( currentPOS++ ))
-			p1=$(printf "$file" | sed 's|resources/profiles/||g' | sed 's|/|{}|g' | sed 's|.json||g')
-			#echo $p1
+			p1=$(printf "$file" | sed "s|resources/profiles/||g" | sed "s|/|{}|g" | sed "s|.json||g")
+			pname=$(grep -E "^([[:blank:]]*)\"name\": \"[^\"]*\"" "$file" | sed -E "s|^([[:blank:]]*)\"name\": \"||g" | sed -E "s|\",||g" | tr -d '\r')
 			IFS="{}" read -r -a p2 <<< "$p1"
-			p3=$(python3 quickgen.py autopilot "${p2[0]}" "${p2[2]}" "${p2[-1]}")
-			printf "[$currentPOS/$fileCOUNT1] ${p2[0]} / ${p2[2]} / ${p2[-1]} |"
-			sed -E -i "s|^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1${p3}|g" "$file"
-			printf "\n$p3\n"
+			p3=$(python3 quickgen.py autopilot "${p2[0]}" "${p2[2]}" "$pname")
+			printf "\r[$currentPOS/$fileCOUNT1] ${p2[0]} / ${p2[2]} / $pname |\n"
+			sed -E -i "s|^([[:blank:]]*)\"setting_id\": \"[^mm]* mm[^\"]*\"|\1${p3}|g" "$file"
+			printf "$p3"
 		else
 			echo "BSD and GNU has different sed builds. Specify your sed."
 			exit 1234
