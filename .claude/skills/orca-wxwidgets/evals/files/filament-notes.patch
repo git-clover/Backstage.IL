@@ -144,7 +144,7 @@ new file mode 100644
 +void SwatchPreview::draw_hover(int index)
 +{
 +    wxClientDC dc(this);
-+    dc.SetPen(wxPen(wxColour("#009688"), 2));
++    dc.SetPen(wxPen(wxColour("#004fbd"), 2));
 +    dc.SetBrush(*wxTRANSPARENT_BRUSH);
 +    const int w = GetClientSize().x / std::max<int>(1, m_colours.size());
 +    dc.DrawRectangle(index * w, 0, w, GetClientSize().y);

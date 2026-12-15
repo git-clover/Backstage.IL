@@ -440,7 +440,7 @@ the parent's background. Style bits (no clash with `wxST_*`):
 
 | Bit | Value | Effect |
 |---|---|---|
-| `LB_HYPERLINK` | `0x20` | underlined font, `#009688`, hand cursor — **only** when set through `SetWindowStyleFlag` |
+| `LB_HYPERLINK` | `0x20` | underlined font, `#004fbd`, hand cursor — **only** when set through `SetWindowStyleFlag` |
 | `LB_PROPAGATE_MOUSE_EVENT` | `0x40` | left-down/up are forwarded to the parent's handler with `ProcessEventLocally` (label-relative position, label as event object) and consumed |
 | `LB_AUTO_WRAP` | `0x80` | `Label::Wrap(GetSize().x)` on every `wxEVT_SIZE` |
 
@@ -450,7 +450,7 @@ max_count)` wraps text for owner-drawn code. The static fonts (`Head_*`, `Body_*
 `Label::initSysFont()` from `GUI_App::on_init_inner` (`references/dpi-bitmaps-fonts.md`).
 
 `Slic3r::GUI::HyperLink` (`Widgets/HyperLink.cpp`) is a `wxStaticText` with `Head_14` (kept underlined by its
-`SetFont`), colour `#009687` — deliberately one off the palette `#009688` so the dark map leaves it alone — hover
+`SetFont`), colour `#004fbd` — deliberately one off the palette `#004fbd` so the dark map leaves it alone — hover
 `#26A69A`, hand cursor, the URL as tooltip, and `wxLaunchDefaultBrowser(url)` on left-down when the URL is non-empty.
 Its `style` argument is unused.
 
@@ -526,7 +526,7 @@ construction). An empty label hides the frame and leaves the bare check.
   (`references/windows-dialogs.md` rule 19).
 - **Focus.** The inner check holds the keyboard focus; frame and label never take it, and a label click moves the
   focus to the check. `HasFocus()` reports the check's focus. The frame's border is the focus indicator
-  (`LabeledCheckBox::ShowFocus`): `#009688` when focused, the background colour otherwise.
+  (`LabeledCheckBox::ShowFocus`): `#004fbd` when focused, the background colour otherwise.
 - **Hover.** While the pointer is on the label or its frame, the check shows its hover bitmap
   (`LabeledCheckBox::ShowHover`).
 - **Enable.** `Enable(bool)` disables the inner check and greys the label (`#6B6A6A`, dark-mapped); the panel itself
@@ -888,7 +888,7 @@ Pitfalls:
 - **Rule:** Pass dark-mapped colours and re-set them on theme change.
   **Why:** track, fill and text are plain `wxColour`s painted as given; nothing maps them.
   ```cpp
-  bar->SetProgressBackgroundColour(StateColor::darkModeColorFor(wxColour("#009688")));   // sets the FILL
+  bar->SetProgressBackgroundColour(StateColor::darkModeColorFor(wxColour("#004fbd")));   // sets the FILL
   ```
 - **Rule:** Mind the swapped setter names.
   **Why:** `SetProgressForedColour` sets the **track** (`m_progress_background_colour`) and

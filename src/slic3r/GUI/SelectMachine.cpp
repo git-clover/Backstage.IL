@@ -6877,7 +6877,7 @@ void PrintOptionItem::doRender(wxDC& dc)
     // ORCA draw the selected pill instead of using bitmaps
     const int pill_h    = FromDIP(22);
     const int pill_left = selected * m_opt_width + FromDIP(4);
-    dc.SetBrush(StateColor::darkModeColorFor(m_enable ? "#009688" : "#DFDFDF"));
+    dc.SetBrush(StateColor::darkModeColorFor(m_enable ? "#004fbd" : "#DFDFDF"));
     dc.DrawRoundedRectangle(pill_left, (size.y - pill_h) / 2, m_opt_width, pill_h, pill_h / 2);
 
     for (auto it = m_ops.begin(); it != m_ops.end(); ++it)

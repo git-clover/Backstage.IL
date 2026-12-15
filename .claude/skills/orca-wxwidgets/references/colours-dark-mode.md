@@ -64,7 +64,7 @@ and mistakenly using wxColour ctor from bool … doesn't compile any longer").
 
 | Fact | Cite |
 |---|---|
-| Packed integers are `0x00BBGGRR` (`0xAABBGGRR` for `SetRGBA`): "Notice the right-to-left order of components!" `wxColour(0x009688)` is R=0x88 G=0x96 B=0x00, not Orca teal. Only symmetric greys (`0xEEEEEE`) read the same both ways. wx writes its own MSW dark palette this way (`wxColour(0x9e5315)` is a blue). | `interface/wx/colour.h:179-183`; `include/wx/colour.h:77-83`; `src/msw/darkmode.cpp` `wxDarkModeSettings::GetColour` |
+| Packed integers are `0x00BBGGRR` (`0xAABBGGRR` for `SetRGBA`): "Notice the right-to-left order of components!" `wxColour(0x004fbd)` is R=0x88 G=0x96 B=0x00, not Orca teal. Only symmetric greys (`0xEEEEEE`) read the same both ways. wx writes its own MSW dark palette this way (`wxColour(0x9e5315)` is a blue). | `interface/wx/colour.h:179-183`; `include/wx/colour.h:77-83`; `src/msw/darkmode.cpp` `wxDarkModeSettings::GetColour` |
 | `Set(const wxString&)` accepts colour-database names, CSS `rgb(r,g,b)`/`rgba(r,g,b,a)` (case-insensitive) and `#` + 6 hex digits; returns `false` on failure. **[source]** the parser also takes `#rgb`, `#rgba`, `#rrggbbaa`, but the documented form (and XRC, "but not "#rgb"") is `#RRGGBB` — write that. | `interface/wx/colour.h:288-301`; `src/common/colourcmn.cpp` `FromString`; `docs/doxygen/overviews/xrc_format.h:229` |
 | The string ctor is `{ Set(colourName); }`: a typo silently yields `IsOk() == false`. An invalid colour passed to `SetBackgroundColour`/`SetForegroundColour` means "reset to the default colour". | `include/wx/colour.h:235`; `interface/wx/colour.h:239-243`; `interface/wx/window.h:2438-2439` |
 | 3.3 changed `wxColourDatabase` to CSS values ("GREEN" is `#008000` in the CSS scheme, `#00ff00` traditionally; wxGTK already used CSS); `UseScheme()` reverts. **[source]** stock objects did not change: `*wxGREEN` is still (0,255,0), so `*wxGREEN != wxColour("green")`. | `docs/changes.txt:31-33`; `interface/wx/gdicmn.h:999-1013`; `src/common/gdicmn.cpp:516`, `:805-807` |
@@ -89,12 +89,12 @@ helpers, `PresetComboBoxes.cpp`). A packed `wxColour(0x…)` literal is harmless
   **Why:** `wxColour(unsigned long)` is BGR; `StateColor(unsigned long)`/`append(unsigned long, …)` byte-swap the value
   so it is RGB (`Widgets/StateColor.cpp` `StateColor::append`). "Fixing" one to look like the other inverts R and B.
   ```cpp
-  // Wrong: R=0x88 G=0x96 B=0x00 (olive), not #009688
-  label->SetForegroundColour(wxColour(0x009688));
+  // Wrong: R=0x88 G=0x96 B=0x00 (olive), not #004fbd
+  label->SetForegroundColour(wxColour(0x004fbd));
   // Right:
-  label->SetForegroundColour(wxColour("#009688"));
+  label->SetForegroundColour(wxColour("#004fbd"));
   // Also right (StateColor integers are 0xRRGGBB, alpha byte 0 = opaque):
-  box->SetBorderColor(StateColor(std::make_pair(0x009688, (int) StateColor::Hovered),
+  box->SetBorderColor(StateColor(std::make_pair(0x004fbd, (int) StateColor::Hovered),
                                  std::make_pair(0xDBDBDB, (int) StateColor::Normal)));
   ```
   Cite: `interface/wx/colour.h:179-183`; `Widgets/StateColor.cpp` `StateColor::append(unsigned long, int)`.
@@ -443,10 +443,10 @@ time.
   owner-drawn widgets switch theme on `Refresh()` with no extra code. `colorForStatesNoDark()` skips mapping;
   `defaultColor()` = `colorForStates(0)`.
 - Single-colour ctors `StateColor(wxColour)`, `(wxString)`, `(unsigned long)` store a `Normal` entry. Integer forms
-  (`StateColor(unsigned long)`, `append(unsigned long, int)`, `std::make_pair(0x009688, …)`) are **`0xRRGGBB`**; an
+  (`StateColor(unsigned long)`, `append(unsigned long, int)`, `std::make_pair(0x004fbd, …)`) are **`0xRRGGBB`**; an
   alpha byte of 0 is treated as opaque — the opposite of `wxColour(unsigned long)`.
 - `gDarkColors` is a `std::map` ordered by `wxColour::GetRGBA()`: an **exact RGBA** match. Non-opaque or near-miss
-  colours never map. Examples: `#FFFFFF→#2D2D31`, `#009688→#00675b`, `#262E30→#EFEFF0`, `#DFDFDF→#3E3E45`,
+  colours never map. Examples: `#FFFFFF→#2D2D31`, `#004fbd→#00675b`, `#262E30→#EFEFF0`, `#DFDFDF→#3E3E45`,
   `#D4D4D4→#4D4D54`, `#DBDBDB→#4A4A51`, `#000000→#FFFFFE`, `#F8F8F8→#36363C`, `#F1F1F1→#36363B`, `#EEEEEE→#4C4C55`,
   `#6B6B6B→#818183`, `#ACACAC→#65656A`, `#363636→#B2B3B5`, `#F0F0F1→#333337`. Near-white variants (`#FFFFFE` as the
   twin of `#000000`, `#FEFFFF`, `#FFFEFE`) exist so the reverse map stays usable. `#F0F0F0`, `#333333`, `#5C5C5C`
@@ -474,7 +474,7 @@ box->SetBackgroundColor(bg);   // StaticBox API ("Color"), not wxWindow::SetBack
 How a widget attaches and repaints its `StateColor`s (`StateHandler`, `doRender`) is in
 `references/painting-custom-widgets.md`; per-widget colour setters are in `references/orca-widgets.md`.
 
-**OrcaSlicer.** Pick existing keys for new UI. `HyperLink` deliberately uses `#009687` (not a key) so its teal is
+**OrcaSlicer.** Pick existing keys for new UI. `HyperLink` deliberately uses `#004fbd` (not a key) so its teal is
 *not* mapped. `Button::SetStyle` detects dark mode with `darkModeColorFor("#FFFFFF") != "#FFFFFF"` for the focus
 border, and `Button::Rescale()` re-runs `SetStyle` (when a style was set), so calling `Rescale()` on a theme change
 refreshes it. A `Button` never given a style keeps its constructor colours, whose `*wxLIGHT_GREY` hover/disabled
@@ -727,8 +727,8 @@ Who gets what on a switch:
   through unchanged and renders as a light patch, or — set directly with no walk after it — dark-on-dark text. This
   also applies to owner-drawn `wxPaintDC` painting (popup borders/fills), which the walk cannot reach.
   ```cpp
-  label->SetForegroundColour(wxColour("#009688"));                     // Wrong: stays light-theme teal
-  label->SetForegroundColour(StateColor::darkModeColorFor("#009688"));  // Right: → #00675b in dark
+  label->SetForegroundColour(wxColour("#004fbd"));                     // Wrong: stays light-theme teal
+  label->SetForegroundColour(StateColor::darkModeColorFor("#004fbd"));  // Right: → #00675b in dark
   // unmapped colour: branch explicitly
   msg->SetForegroundColour(wxGetApp().dark_mode() ? wxColour("#EFEFF0") : wxColour(0x33, 0x33, 0x33));
   ```
@@ -773,9 +773,9 @@ mechanics). Dark mode reaches icons in two regimes:
 | Mode | Replacements |
 |---|---|
 | light | `"#00FF00"` → `"#52c7b8"`; unquoted `#949494` → `#7C8282` (icon line colour) |
-| dark | `"#262E30"` → `"#EFEFF0"` and unquoted `#262E30` → `#EFEFF0`; `"#323A3D"` → `"#B3B3B5"`; `"#808080"` → `"#818183"`; `"#CECECE"` → `"#54545B"`; `"#6B6B6B"` → `"#818182"`; `"#909090"` → `"#FFFFFF"`; `"#00FF00"` → `"#FF0000"`; `"#009688"` → `"#00675b"`; `"#F1F1F1"` → `"#36363B"`; unquoted `#DBDBDB` → `#4A4A51` (border), `#F0F0F1` → `#333337` (disabled background) |
-| dark, name contains `toggle_on` | additionally unquoted `#009688` → `#00675b` |
-| `new_color` argument | replaces the `"#009688"` slot in both modes (in dark mode it overrides the `#00675b` mapping too) |
+| dark | `"#262E30"` → `"#EFEFF0"` and unquoted `#262E30` → `#EFEFF0`; `"#323A3D"` → `"#B3B3B5"`; `"#808080"` → `"#818183"`; `"#CECECE"` → `"#54545B"`; `"#6B6B6B"` → `"#818182"`; `"#909090"` → `"#FFFFFF"`; `"#00FF00"` → `"#FF0000"`; `"#004fbd"` → `"#00675b"`; `"#F1F1F1"` → `"#36363B"`; unquoted `#DBDBDB` → `#4A4A51` (border), `#F0F0F1` → `#333337` (disabled background) |
+| dark, name contains `toggle_on` | additionally unquoted `#004fbd` → `#00675b` |
+| `new_color` argument | replaces the `"#004fbd"` slot in both modes (in dark mode it overrides the `#00675b` mapping too) |
 | name contains `printer_thumbnail` | no replacement at all |
 | both modes | the key `"#0x00AE42"` is malformed (contains `0x`) and matches nothing real — dead |
 
