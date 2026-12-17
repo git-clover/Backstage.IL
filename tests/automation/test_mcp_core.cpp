@@ -441,7 +441,7 @@ TEST_CASE("a dialog whose answer was queued as it opened does not hold the call"
             std::this_thread::sleep_for(250ms);
             std::atomic<bool> answered{false};
             h.ui.post([&] { answered = true; });
-            h.modal_loop(answered, json::array({{{"title", "Orca Slicer info"}}}));
+            h.modal_loop(answered, json::array({{{"title", "Backstage.IL info"}}}));
             return json();
         });
         return ToolResult::ok({{"closed", true}});
