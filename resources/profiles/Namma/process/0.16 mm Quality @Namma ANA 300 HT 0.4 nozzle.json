@@ -1,0 +1,9 @@
+{
+  "type": "process",
+  "name": "0.16 mm Quality @Namma ANA 300 HT 0.4 nozzle",
+  "inherits": "fdm_process_single_0.16",
+  "from": "system",
+  "setting_id": "29OVgiJ3YzP3eNHp",
+  "instantiation": "true",
+  "compatible_printers": ["Namma ANA 300 HT 0.4 nozzle"]
+}

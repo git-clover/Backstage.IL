@@ -1,0 +1,15 @@
+{
+  "type": "process",
+  "name": "0.24 mm Speed @Namma ANA 300G 0.4 nozzle",
+  "inherits": "fdm_process_single_0.24",
+  "from": "system",
+  "setting_id": "3ka0TS69dVPknl2O",
+  "instantiation": "true",
+  "travel_speed": "150",
+  "travel_acceleration": "1500",
+  "internal_solid_infill_acceleration": "1500",
+  "sparse_infill_acceleration": "1500",
+  "inner_wall_acceleration": "1500",
+  "default_acceleration": "1500",
+  "compatible_printers": ["Namma ANA 300G 0.4 nozzle"]
+}
