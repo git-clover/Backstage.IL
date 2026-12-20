@@ -441,7 +441,7 @@ double shallow_ramp_fraction(const char *wall_generator, double unsupported)
     return (unsupported * shallow_wall_width - start) / (0.1 * shallow_wall_width - start);
 }
 
-// A 10 x 10 x 1mm prism whose front face moves outwards by top_offset over its height,
+// A 10 x 10 x 1 mm prism whose front face moves outwards by top_offset over its height,
 // while the back face remains vertical and fully supported.
 TriangleMesh shallow_overhang_mesh(double top_offset = 0.5)
 {
@@ -458,7 +458,7 @@ TriangleMesh shallow_overhang_mesh(double top_offset = 0.5)
         });
 }
 
-// A 1mm high vertical prism, 40mm across, with a wavy outline: no part of it overhangs, but its finely faceted curves
+// A 1 mm high vertical prism, 40 mm across, with a wavy outline: no part of it overhangs, but its finely faceted curves
 // are simplified wherever contours are.
 TriangleMesh wavy_prism_mesh()
 {
@@ -553,7 +553,7 @@ void info_feed_rates(const char* span, const std::vector<double>& feed_rates)
     }
 }
 
-// An estimator whose layer below is a 40 x 10mm slab, for single paths printed along the slab's y = 0 edge.
+// An estimator whose layer below is a 40 x 10 mm slab, for single paths printed along the slab's y = 0 edge.
 struct SlabEstimator
 {
     Print                     print;
@@ -575,7 +575,7 @@ struct SlabEstimator
         estimator.prepare_for_new_layer(object, upper);
     }
 
-    // A 38mm path of `role` along the edge, with the fraction `unsupported` of its width beyond it.
+    // A 38 mm path of `role` along the edge, with the fraction `unsupported` of its width beyond it.
     static ExtrusionPath path(ExtrusionRole role, double unsupported, double width = 0.4)
     {
         ExtrusionPath path(role, 0.08, float(width), 0.2f);
@@ -640,8 +640,8 @@ TEST_CASE("Mild overhang speed is interpolated from the supported wall speed", "
     REQUIRE_FALSE(overhang_feed_rates.empty());
     REQUIRE_FALSE(supported_feed_rates.empty());
 
-    // The front face moves 0.01 mm per layer, about 4.3% of the 0.23 mm line width. The speed is interpolated from 60mm/s
-    // where the ramp starts to 30mm/s at 10%: 51mm/s with classic walls.
+    // The front face moves 0.01 mm per layer, about 4.3% of the 0.23 mm line width. The speed is interpolated from 60 mm/s
+    // where the ramp starts to 30 mm/s at 10%: 51 mm/s with classic walls.
     const double ramp     = shallow_ramp_fraction(wall_generator, 0.01 / shallow_wall_width);
     const double expected = shallow_outer_wall_speed - (shallow_outer_wall_speed - shallow_overhang_speed) * ramp;
     for (double feed_rate : overhang_feed_rates)
@@ -740,7 +740,7 @@ TEST_CASE("Mild overhang speed leaves vertical curved walls at the wall speed", 
 TEST_CASE("The contour error delays only the first overhang speed ramp", "[ExtrusionProcessor]")
 {
     SlabEstimator slab;
-    // The speed of a 0.4 mm wide, 60mm/s wall whose overhang speed is 30mm/s at 10% and 20mm/s at 50%.
+    // The speed of a 0.4 mm wide, 60 mm/s wall whose overhang speed is 30 mm/s at 10% and 20 mm/s at 50%.
     const auto speed = [&slab](bool mild_ramp, double overhang, float contour_error, double width = 0.4) {
         ConfigOptionPercents         overlaps({90, 50, 0});
         ConfigOptionFloatsOrPercents speeds({{30.f, false}, {20.f, false}, {20.f, false}});
@@ -792,7 +792,7 @@ TEST_CASE("The contour error leaves the slowdown for curled perimeters alone", "
         ConfigOptionFloatsOrPercents({{60.f, false}, {30.f, false}, {20.f, false}, {20.f, false}}), 60.f, 60.f, true,
         -1.f, 0.f, contour_error);
     REQUIRE(points.size() >= 2);
-    // 60% of the way from 60mm/s at 0% to 30mm/s at 10%.
+    // 60% of the way from 60 mm/s at 0% to 30 mm/s at 10%.
     for (size_t i = 0; i + 1 < points.size(); ++i)
         CHECK_THAT(points[i].speed, Catch::Matchers::WithinAbs(42., 0.1));
 }
@@ -837,7 +837,7 @@ TEST_CASE("Overhang speeds above the wall speed print at the wall speed unless s
         {"overhang_1_4_speed", 0.175}, // between the 10% and 25% control points
     }));
     const bool allowed = GENERATE(false, true);
-    INFO("wall generator: " << wall_generator << ", " << key << " = 120mm/s at " << unsupported << " unsupported, allowed: " << allowed);
+    INFO("wall generator: " << wall_generator << ", " << key << " = 120 mm/s at " << unsupported << " unsupported, allowed: " << allowed);
 
     DynamicPrintConfig config = shallow_overhang_config(wall_generator, 0.);
     config.set_deserialize_strict(key, "120");
@@ -991,7 +991,7 @@ TEST_CASE("Speed-up sampling retains an overhang between supported endpoints", "
 }
 
 // The speeds of a 0.4 mm wide outer wall printed at y = 0.2 mm from x = `from` to x = `to`, over a layer below with the
-// outline `lower_outline`. The wall speed is 60mm/s, and a 10% overhang asks for 120mm/s.
+// outline `lower_outline`. The wall speed is 60 mm/s, and a 10% overhang asks for 120 mm/s.
 static std::vector<ProcessedPoint> straight_wall_speeds(const Polygon &lower_outline, double from, double to)
 {
     Print print;
@@ -1024,12 +1024,12 @@ static float speed_at(const std::vector<ProcessedPoint> &points, double x)
     return -1.f;
 }
 
-// Regression: a line prints at the speed of its slower end, and lines under 2mm were not split at speed-ups. A 3mm
+// Regression: a line prints at the speed of its slower end, and lines under 2 mm were not split at speed-ups. A 3 mm
 // wall read its overhang only at the probe in its middle, between its supported ends, so it printed at the wall speed
 // along its whole length.
 TEST_CASE("A short wall speeds up over an overhang between its supported ends", "[ExtrusionProcessor][Regression]")
 {
-    // Under the middle 2mm of the wall the layer below stops 0.04 mm short of the wall's outer edge, a 10% overhang.
+    // Under the middle 2 mm of the wall the layer below stops 0.04 mm short of the wall's outer edge, a 10% overhang.
     const std::vector<ProcessedPoint> points = straight_wall_speeds(Polygon{
         Point::new_scale(-5, 0), Point::new_scale(1.5, 0), Point::new_scale(1.5, 0.04), Point::new_scale(3.5, 0.04),
         Point::new_scale(3.5, 0), Point::new_scale(10, 0), Point::new_scale(10, 10), Point::new_scale(-5, 10)}, 1., 4.);
@@ -1129,7 +1129,7 @@ TEST_CASE("Only outer and inner walls are sped up", "[ExtrusionProcessor][Regres
     const ExtrusionRole role = GENERATE(erExternalPerimeter, erPerimeter, erOverhangPerimeter, erBridgeInfill, erInternalBridgeInfill);
     INFO("role: " << ExtrusionEntity::role_to_string(role));
     SlabEstimator slab;
-    // 10% unsupported, where 120mm/s is requested over a 60mm/s path.
+    // 10% unsupported, where 120 mm/s is requested over a 60 mm/s path.
     const auto points = slab.estimator.estimate_extrusion_quality(SlabEstimator::path(role, 0.1), ConfigOptionPercents({100, 90, 0}),
         ConfigOptionFloatsOrPercents({{60.f, false}, {120.f, false}, {60.f, false}}), 60.f, 60.f, false, -1.f, 200.f);
     const bool wall = role == erExternalPerimeter || role == erPerimeter;
@@ -1146,7 +1146,7 @@ TEST_CASE("Fully unsupported walls are not sped up", "[ExtrusionProcessor][Regre
     const double unsupported = GENERATE(0.5, 3.);
     CAPTURE(curled_slowdown, unsupported);
     SlabEstimator slab;
-    // The sections _extrude_piece builds for a 60mm/s wall with 100mm/s targets from 25% on: at 100% the 25mm/s
+    // The sections _extrude_piece builds for a 60 mm/s wall with 100 mm/s targets from 25% on: at 100% the 25 mm/s
     // bridge speed, or the 87% target with the slowdown for curled perimeters.
     const ConfigOptionFloatsOrPercents speeds({{60.f, false}, {100.f, false}, {100.f, false}, {100.f, false}, {100.f, false},
                                                {curled_slowdown ? 100.f : 25.f, false}});
@@ -1165,7 +1165,7 @@ TEST_CASE("The slowdown for curled perimeters rounds a path that cannot speed up
     const bool curled_slowdown = GENERATE(false, true);
     CAPTURE(curled_slowdown);
     SlabEstimator slab;
-    // A 120mm/s wall slowed to 73.33 mm/s on a slow-down layer, 30% unsupported, where the targets are 120mm/s.
+    // A 120 mm/s wall slowed to 73.33 mm/s on a slow-down layer, 30% unsupported, where the targets are 120 mm/s.
     constexpr float path_speed = 220.f / 3.f;
     const auto points = slab.estimator.estimate_extrusion_quality(SlabEstimator::path(erExternalPerimeter, 0.3),
         ConfigOptionPercents({90, 50, 0}), ConfigOptionFloatsOrPercents({{120.f, false}, {120.f, false}, {25.f, false}}), 120.f,
@@ -1180,7 +1180,7 @@ TEST_CASE("The slowdown for curled perimeters rounds a path that cannot speed up
 TEST_CASE("The volumetric limit of overhang speed-ups leaves the path speed alone", "[ExtrusionProcessor][Regression]")
 {
     SlabEstimator slab;
-    // A 100mm/s wall raised to 120mm/s, past a 110mm/s volumetric limit, standing fully on the layer below.
+    // A 100 mm/s wall raised to 120 mm/s, past a 110 mm/s volumetric limit, standing fully on the layer below.
     const auto points = slab.estimator.estimate_extrusion_quality(SlabEstimator::path(erExternalPerimeter, 0.),
         ConfigOptionPercents({90, 0}), ConfigOptionFloatsOrPercents({{100.f, false}, {25.f, false}}), 100.f, 120.f, false, -1.f, 110.f);
     REQUIRE(points.size() >= 2);
@@ -1291,7 +1291,7 @@ TEST_CASE("Mild overhang interpolation respects resonance-adjusted wall speeds",
         CHECK_THAT(feed_rate / MM_PER_MIN, Catch::Matchers::WithinAbs(actual_speed, 0.1));
 }
 
-// Orca: Resonance avoidance raises a 100mm/s wall to 120mm/s. That is not the wall speed, so an overhang speed above
+// Orca: Resonance avoidance raises a 100 mm/s wall to 120 mm/s. That is not the wall speed, so an overhang speed above
 // both does not speed the wall up.
 TEST_CASE("Walls raised by resonance avoidance are not sped up", "[ExtrusionProcessor][Regression]")
 {
@@ -1747,7 +1747,7 @@ TEST_CASE("Bridge infill keeps bridge speed with curled perimeter slowdown", "[E
 TEST_CASE("Allowed overhang speed-ups leave bridges at the bridge speed", "[ExtrusionProcessor][Regression]")
 {
     const bool curled = GENERATE(false, true);
-    // At 60mm/s bridges print at the wall speed, so only their role keeps them from speeding up.
+    // At 60 mm/s bridges print at the wall speed, so only their role keeps them from speeding up.
     const double bridge_speed = GENERATE(25., 60.);
     CAPTURE(curled, bridge_speed);
     DynamicPrintConfig config = DynamicPrintConfig::full_print_config();

@@ -1153,12 +1153,12 @@ TEST_CASE("Only one wall on top surfaces keeps the top fill off the inner wall b
 
 namespace {
 
-// A 40x20x5 base carrying 1mm tall blocks of the given outlines.
+// A 40x20x5 base carrying 1 mm tall blocks of the given outlines.
 Print &base_with_blocks(Print &print, Model &model, const DynamicPrintConfig &config, const std::vector<BoundingBoxf> &blocks)
 {
     std::vector<TriangleMesh> parts{ make_cube(40., 20., 5.) };
     for (const BoundingBoxf &block : blocks) {
-        // Sunk 1mm into the base.
+        // Sunk 1 mm into the base.
         parts.emplace_back(make_cube(block.size().x(), block.size().y(), 2.));
         parts.back().translate(float(block.min.x()), float(block.min.y()), 4.f);
     }

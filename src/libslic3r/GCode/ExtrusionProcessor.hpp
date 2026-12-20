@@ -168,7 +168,7 @@ std::vector<ExtendedPoint<L::Dim>> estimate_points_properties(const POINTS&     
     auto slower_or_cooled = [&distance_to_speed, &fan_on](float a, float b) {
         return distance_to_speed(a) < distance_to_speed(b) - 1.f || (fan_on(a) && !fan_on(b));
     };
-    // Whether an overhang distance prints faster than a supported point, beyond the 1mm/sec gcode.cpp tolerance.
+    // Whether an overhang distance prints faster than a supported point, beyond the 1 mm/sec gcode.cpp tolerance.
     auto speeds_up = [&distance_to_speed](float distance) {
         return distance_to_speed(distance) > distance_to_speed(0.f) + 1.f;
     };

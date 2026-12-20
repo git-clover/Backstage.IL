@@ -112,7 +112,7 @@ TEST_CASE("get_extruder_supported_nozzle_volume_types reads the extruder's varia
     }
 }
 
-TEST_CASE("TPU285 is nozzle volume type 4, BambuStudio's value for the H3C's 2.85mm TPU hotend", "[Config]")
+TEST_CASE("TPU285 is nozzle volume type 4, BambuStudio's value for the H3C's 2.85 mm TPU hotend", "[Config]")
 {
     REQUIRE(int(nvtTPU285) == 4);
     REQUIRE(get_nozzle_volume_type_string(nvtTPU285) == "TPU285");
