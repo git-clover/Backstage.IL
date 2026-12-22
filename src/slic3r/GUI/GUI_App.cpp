@@ -3546,7 +3546,7 @@ bool GUI_App::on_init_inner()
         art.palette.background          = StateColor::darkModeColorFor(wxColour("#FFFFFF"));
         art.palette.text                = StateColor::darkModeColorFor(wxColour("#6B6A6A"));
         art.palette.progress_background = StateColor::darkModeColorFor(wxColour("#DFDFDF"));
-        art.palette.progress            = StateColor::darkModeColorFor(wxColour("#009688"));
+        art.palette.progress            = StateColor::darkModeColorFor(wxColour("#004fbd"));
         art.version_text                = wxString::FromUTF8(GUI_App::format_display_version());
         art.action_text                 = _L("Loading configuration") + dots;
         art.version_font                = Label::Body_16;

@@ -284,7 +284,7 @@ Slic3r::GUI::SplashPalette splash_palette(bool dark)
         palette.background          = wxColour("#FFFFFF");
         palette.text                = wxColour("#6B6A6A");
         palette.progress_background = wxColour("#DFDFDF");
-        palette.progress            = wxColour("#009688");
+        palette.progress            = wxColour("#004fbd");
     }
     return palette;
 }

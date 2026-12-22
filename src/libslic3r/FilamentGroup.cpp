@@ -54,7 +54,7 @@ namespace Slic3r
     }
 
     // clear the array and heap,save the groups in heap to the array
-    // A 2.85mm filament prints only on the dedicated TPU285 hotend, and that hotend takes nothing
+    // A 2.85 mm filament prints only on the dedicated TPU285 hotend, and that hotend takes nothing
     // else. Unknown diameters (0) are not restricted. Ported from BambuStudio.
     static bool filament_diameter_matches_nozzle_volume(const FilamentGroupUtils::FilamentInfo &filament,
                                                         NozzleVolumeType volume_type)

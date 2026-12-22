@@ -110,8 +110,8 @@ DeckLayer deck_layer(const Print &print)
     return out;
 }
 
-// A 30x30x2mm roof over a 5mm high frame with a 20x20mm opening, so that the bridge has walls all around. The roof may
-// have a 6x6mm hole in its middle. A ledge beside the frame ends on the first layer of the roof, as a top surface.
+// A 30x30x2 mm roof over a 5 mm high frame with a 20x20 mm opening, so that the bridge has walls all around. The roof may
+// have a 6x6 mm hole in its middle. A ledge beside the frame ends on the first layer of the roof, as a top surface.
 void roofed_frame(Print &print, const DynamicPrintConfig &bridge_config, bool with_hole = false)
 {
     TriangleMesh mesh;
@@ -146,7 +146,7 @@ void roofed_frame(Print &print, const DynamicPrintConfig &bridge_config, bool wi
     init_and_process_print({ mesh }, print, config);
 }
 
-// A 2mm high disc of 18mm radius on a 5mm high post of 5mm radius, with edges as coarse as those of most models.
+// A 2 mm high disc of 18 mm radius on a 5 mm high post of 5 mm radius, with edges as coarse as those of most models.
 void cap_on_a_post(Print &print, const DynamicPrintConfig &bridge_config)
 {
     TriangleMesh mesh = make_cylinder(5., 5., 2. * PI / 96.);
@@ -168,7 +168,7 @@ const LayerRegion *roof_region(const Print &print)
     return nullptr;
 }
 
-// A 30x20x2mm deck on a 10x20x5mm block at one of its ends, so that it reaches 20mm out into the air. Returns the config.
+// A 30x20x2 mm deck on a 10x20x5 mm block at one of its ends, so that it reaches 20 mm out into the air. Returns the config.
 DynamicPrintConfig cantilever(Print &print, Model &model, const DynamicPrintConfig &bridge_config)
 {
     TriangleMesh mesh = make_cube(10., 20., 5.);
@@ -221,7 +221,7 @@ double y_running_length(const ExtrusionEntityCollection &entities, Keep &&keep)
     return length;
 }
 
-// A nut trap 10mm across and 5mm deep below a 2mm roof with a round hole, partially bridged.
+// A nut trap 10 mm across and 5 mm deep below a 2 mm roof with a round hole, partially bridged.
 void partially_bridged_nut_trap(Print &print, float hole_radius, const DynamicPrintConfig &bridge_config)
 {
     TriangleMesh mesh;

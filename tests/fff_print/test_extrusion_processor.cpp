@@ -990,9 +990,9 @@ TEST_CASE("Speed-up sampling retains an overhang between supported endpoints", "
     }
 }
 
-// The speeds of a 0.4mm wide outer wall printed at y = 0.2mm from x = `from` to x = `to`, over a layer below with the
-// outline `lower_outline`. The wall speed is 60mm/s, a 10% overhang asks for 120mm/s and a 50% one for 20mm/s,
-// rising to 60mm/s again at 100%. The overhang fan switches on at `fan_overlap_threshold`, or never if negative.
+// The speeds of a 0.4 mm wide outer wall printed at y = 0.2 mm from x = `from` to x = `to`, over a layer below with the
+// outline `lower_outline`. The wall speed is 60 mm/s, a 10% overhang asks for 120 mm/s and a 50% one for 20 mm/s,
+// rising to 60 mm/s again at 100%. The overhang fan switches on at `fan_overlap_threshold`, or never if negative.
 static std::vector<ProcessedPoint> straight_wall_speeds(const Polygon &lower_outline, double from, double to,
                                                         float fan_overlap_threshold = -1.f)
 {
@@ -1030,7 +1030,7 @@ static ProcessedPoint segment_at(const std::vector<ProcessedPoint> &points, doub
 // The speed of the segment of a straight wall along x that x lies on, or -1 where it lies on none.
 static float speed_at(const std::vector<ProcessedPoint> &points, double x) { return segment_at(points, x).speed; }
 
-// Regression: a line prints at the speed of its slower end, and lines under 2mm were not split at speed-ups. A 3mm
+// Regression: a line prints at the speed of its slower end, and lines under 2 mm were not split at speed-ups. A 3 mm
 // wall read its overhang only at the probe in its middle, between its supported ends, so it printed at the wall speed
 // along its whole length.
 TEST_CASE("A short wall speeds up over an overhang between its supported ends", "[ExtrusionProcessor][Regression]")
@@ -1102,9 +1102,9 @@ TEST_CASE("A short wall keeps a slowdown beside a speed-up whichever way it is p
 // step the whole wall slowed down only as far as the cut nearer its supported end asks for.
 TEST_CASE("A short wall keeps the stronger of two close slowdowns whichever way it is printed", "[ExtrusionProcessor][Regression]")
 {
-    // As above, but under the cuts the layer below has two pockets side by side: 0.15mm deep up to x = 0.63mm and
-    // 0.18mm deep from there to the step at x = 0.72mm. The cut at about 0.6mm reads 0.164mm out, a 41% overhang, near
-    // the deeper pocket's corner and slows to 43mm/s. The one at about 0.66mm reads 0.18mm, 45%, and slows to 32.5mm/s,
+    // As above, but under the cuts the layer below has two pockets side by side: 0.15 mm deep up to x = 0.63 mm and
+    // 0.18 mm deep from there to the step at x = 0.72 mm. The cut at about 0.6 mm reads 0.164 mm out, a 41% overhang, near
+    // the deeper pocket's corner and slows to 43 mm/s. The one at about 0.66 mm reads 0.18 mm, 45%, and slows to 32.5 mm/s,
     // which rounds to 32 or 33.
     const Polygon outline{Point::new_scale(-5, 0), Point::new_scale(0.5, 0), Point::new_scale(0.5, 0.15),
                           Point::new_scale(0.63, 0.15), Point::new_scale(0.63, 0.18), Point::new_scale(0.72, 0.18),
@@ -1125,9 +1125,9 @@ TEST_CASE("A short wall keeps the stronger of two close slowdowns whichever way 
 // the other slows the wall down more, whichever way the wall is printed.
 TEST_CASE("A short wall keeps the overhang fan of two close cuts whichever way it is printed", "[ExtrusionProcessor][Regression]")
 {
-    // As above, but a notch in the layer below from x = 0.61mm to the step at x = 0.72mm reaches 0.1mm past the wall's
-    // centreline. The cut at about 0.6mm reads 0.19mm out, a 47.5% overhang, near the slowest of the overhang speeds,
-    // and slows to 26mm/s. The one at about 0.66mm lies over the notch and reads 0.25mm, 62.5%: it prints at 30mm/s and
+    // As above, but a notch in the layer below from x = 0.61 mm to the step at x = 0.72 mm reaches 0.1 mm past the wall's
+    // centreline. The cut at about 0.6 mm reads 0.19 mm out, a 47.5% overhang, near the slowest of the overhang speeds,
+    // and slows to 26 mm/s. The one at about 0.66 mm lies over the notch and reads 0.25 mm, 62.5%: it prints at 30 mm/s and
     // turns the fan on, which here switches on from a 55% overhang.
     const float   fan_overlap_threshold = 0.45f;
     const Polygon outline{Point::new_scale(-5, 0), Point::new_scale(0.61, 0), Point::new_scale(0.61, 0.3),
@@ -1150,10 +1150,10 @@ constexpr double wide_wall_width = 0.8;
 
 static float wide_wall_speed(float slowdown_from, float distance) { return distance < slowdown_from ? 70.f : 40.f; }
 
-// The readings of a 0.8mm wide wall along y = 0 from x = `from` to x = `to`, over a layer below with the outline
-// `lower_outline`, without speed-ups. Lines of 2mm and more are split there too, each cut 1.5 line widths plus its
+// The readings of a 0.8 mm wide wall along y = 0 from x = `from` to x = `to`, over a layer below with the outline
+// `lower_outline`, without speed-ups. Lines of 2 mm and more are split there too, each cut 1.5 line widths plus its
 // end's reading from that end, so on a line this wide the two cuts of a line can fall close together. The wall prints
-// at 70mm/s, and at 40mm/s from `slowdown_from` out. The overhang fan switches on at `fan_overlap_threshold`, or
+// at 70 mm/s, and at 40 mm/s from `slowdown_from` out. The overhang fan switches on at `fan_overlap_threshold`, or
 // never if negative.
 static std::vector<ExtendedPoint<2>> wide_wall_points(const std::vector<Linef> &lower_outline, double from, double to,
                                                       float slowdown_from, float fan_overlap_threshold = -1.f)
@@ -1169,10 +1169,10 @@ static std::vector<ExtendedPoint<2>> wide_wall_points(const std::vector<Linef> &
 // well, so printed one way round the wall kept the cut that does not turn the overhang fan on.
 TEST_CASE("A wide wall keeps the overhang fan of two close cuts whichever way it is printed", "[ExtrusionProcessor][Regression]")
 {
-    // The wall, 2.7mm long, runs 0.3mm inside the layer below: both ends read 0.1mm out and slow down. Its cuts fall
-    // 1.3mm from either end, at x = 1.3 and 1.4mm, closer together than a quarter of the line width. A notch in the
-    // layer below from x = 1.42mm reaches to 0.05mm short of the wall's centre line. The cut at 1.4mm reads 0.35mm out
-    // and turns the fan on, from 0.33mm; the cut at 1.3mm and the probe in the middle of the wall read less and print
+    // The wall, 2.7 mm long, runs 0.3 mm inside the layer below: both ends read 0.1 mm out and slow down. Its cuts fall
+    // 1.3 mm from either end, at x = 1.3 and 1.4 mm, closer together than a quarter of the line width. A notch in the
+    // layer below from x = 1.42 mm reaches to 0.05 mm short of the wall's centre line. The cut at 1.4 mm reads 0.35 mm out
+    // and turns the fan on, from 0.33 mm; the cut at 1.3 mm and the probe in the middle of the wall read less and print
     // like the ends.
     constexpr float          slowdown_from         = 0.05f;
     constexpr float          fan_from              = 0.33f;
@@ -1202,10 +1202,10 @@ TEST_CASE("A wide wall keeps the overhang fan of two close cuts whichever way it
 // from its slowed end the wall ran at full speed from the supported cut on.
 TEST_CASE("A wide wall keeps a slowdown beside a supported cut whichever way it is printed", "[ExtrusionProcessor][Regression]")
 {
-    // The wall, 2.8mm long, starts 0.1mm inside the layer below, reading 0.3mm out and slowing down, and ends 0.4mm
-    // inside it, supported. Its cuts fall at x = 1.5mm, 1.2mm on from the start's reading, and at 1.6mm, 1.2mm from the
-    // end. A notch in the layer below from x = 1.67mm reaches to 0.05mm short of the wall's centre line: the cut at
-    // 1.6mm reads 0.31mm out and slows down, from 0.27mm, while the cut at 1.5mm and the probe in the middle of the
+    // The wall, 2.8 mm long, starts 0.1 mm inside the layer below, reading 0.3 mm out and slowing down, and ends 0.4 mm
+    // inside it, supported. Its cuts fall at x = 1.5 mm, 1.2 mm on from the start's reading, and at 1.6 mm, 1.2 mm from the
+    // end. A notch in the layer below from x = 1.67 mm reaches to 0.05 mm short of the wall's centre line: the cut at
+    // 1.6 mm reads 0.31 mm out and slows down, from 0.27 mm, while the cut at 1.5 mm and the probe in the middle of the
     // wall read less and print like the supported end.
     constexpr float          slowdown_from = 0.27f;
     const std::vector<Linef> lower_outline{

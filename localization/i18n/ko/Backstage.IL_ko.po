@@ -17687,7 +17687,7 @@ msgstr "작은 서포트 둘레 임계값"
 
 # AI Translated
 msgid "Sets which support lines count as small. A support line or loop is printed at the \"Small support perimeters\" speed when it is no longer than the circumference of a circle of this radius (2π × this value). For example, 1 mm covers lines up to 6.28 mm long. Set to 0 to disable."
-msgstr "어떤 서포트 선을 작은 것으로 볼지 설정합니다. 서포트 선 또는 루프의 길이가 이 반지름을 가진 원의 원주(2π × 이 값) 이하이면 \"작은 서포트 둘레\" 속도로 출력됩니다. 예를 들어 1mm이면 길이 6.28mm 이하의 선이 해당합니다. 0으로 설정하면 비활성화됩니다."
+msgstr "어떤 서포트 선을 작은 것으로 볼지 설정합니다. 서포트 선 또는 루프의 길이가 이 반지름을 가진 원의 원주(2π × 이 값) 이하이면 \"작은 서포트 둘레\" 속도로 출력됩니다. 예를 들어 1 mm이면 길이 6.28 mm 이하의 선이 해당합니다. 0으로 설정하면 비활성화됩니다."
 
 msgid "Walls printing order"
 msgstr "벽 출력 순서"
