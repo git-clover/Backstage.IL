@@ -1,90 +1,85 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdint.h>
+#include <openssl/evp.h> // Uses your system's built-in hashing library
 
 const char CHARSET[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+const char *PRESET_NAMESPACE_STR = "c1f4d9e2-7a3b-5c8d-9e0f-1a2b3c4d5e6f";
 
-// Added 'max_length' parameter to control the exact output size
-char* encode_to_base62(const char *vendor, const char *type, const char *name, size_t max_length) {
-    size_t combined_len = strlen(vendor) + strlen(type) + strlen(name) + 3;
-    char *combined = malloc(combined_len);
-    if (!combined) return NULL;
+void parse_uuid(const char *uuid_str, unsigned char out[16]) {
+    unsigned int bytes[16];
+    sscanf(uuid_str,
+           "%02x%02x%02x%02x-%02x%02x-%02x%02x-%02x%02x-%02x%02x%02x%02x%02x%02x",
+           &bytes[0], &bytes[1], &bytes[2], &bytes[3],
+           &bytes[4], &bytes[5], &bytes[6], &bytes[7],
+           &bytes[8], &bytes[9], &bytes[10], &bytes[11],
+           &bytes[12], &bytes[13], &bytes[14], &bytes[15]);
+    for (int i = 0; i < 16; i++) out[i] = (unsigned char)bytes[i];
+}
 
-    snprintf(combined, combined_len, "%s/%s/%s", vendor, type, name);
+// Replicates Python's uuid.uuid5(namespace, name)
+void make_uuid5(const unsigned char ns[16], const char *name, unsigned char out[16]) {
+    unsigned char sha1_hash[EVP_MAX_MD_SIZE];
+    unsigned int hash_len = 0;
 
-    size_t len = strlen(combined);
-    unsigned char *bytes = malloc(len);
-    size_t max_out = len * 2 + 2;
-    char *temp = malloc(max_out);
+    EVP_MD_CTX *ctx = EVP_MD_CTX_new();
+    EVP_DigestInit_ex(ctx, EVP_sha1(), NULL);
+    EVP_DigestUpdate(ctx, ns, 16);
+    EVP_DigestUpdate(ctx, name, strlen(name));
+    EVP_DigestFinal_ex(ctx, sha1_hash, &hash_len);
+    EVP_MD_CTX_free(ctx);
 
-    // Allocate enough space for either the full result or your requested max_length
-    size_t final_alloc = (max_length > max_out) ? max_length + 1 : max_out;
-    char *output = malloc(final_alloc);
+    memcpy(out, sha1_hash, 16);
+    out[6] = (out[6] & 0x0F) | 0x50; // Set UUID version 5
+    out[8] = (out[8] & 0x3F) | 0x80; // Set RFC 4122 variant
+}
 
-    if (!bytes || !temp || !output) {
-        free(combined); free(bytes); free(temp); free(output);
-        return NULL;
-    }
+// Replicates Python's _base62_tail(n, length) on a 16-byte (128-bit) integer
+void base62_tail(const unsigned char uuid_bytes[16], size_t length, char *output) {
+    unsigned char num[16];
+    memcpy(num, uuid_bytes, 16);
 
-    for (size_t i = 0; i < len; i++) {
-        bytes[i] = (unsigned char)combined[i];
-    }
-
-    size_t out_count = 0;
-    while (len > 0) {
+    char *digits = malloc(length);
+    for (size_t step = 0; step < length; step++) {
         int remainder = 0;
-        size_t next_len = 0;
-
-        for (size_t i = 0; i < len; i++) {
-            int current = remainder * 256 + bytes[i];
-            int digit = current / 62;
+        for (int i = 0; i < 16; i++) {
+            int current = remainder * 256 + num[i];
+            num[i] = (unsigned char)(current / 62);
             remainder = current % 62;
-
-            if (next_len > 0 || digit > 0) {
-                bytes[next_len++] = (unsigned char)digit;
-            }
         }
-        temp[out_count++] = CHARSET[remainder];
-        len = next_len;
+        digits[step] = CHARSET[remainder];
     }
 
-    // Reverse into output
-    for (size_t i = 0; i < out_count; i++) {
-        output[i] = temp[out_count - 1 - i];
+    // Reverse into output (most-significant first)
+    for (size_t i = 0; i < length; i++) {
+        output[i] = digits[length - 1 - i];
     }
-    output[out_count] = '\0';
-
-    // --- NEW: Enforce exact character limit ---
-    if (max_length > 0) {
-        if (out_count > max_length) {
-            // If it's too long, chop it off at max_length
-            output[max_length] = '\0';
-        } else if (out_count < max_length) {
-            // If it's too short, pad the end with '0's
-            for (size_t i = out_count; i < max_length; i++) {
-                output[i] = '0';
-            }
-            output[max_length] = '\0';
-        }
-    }
-
-    free(combined);
-    free(bytes);
-    free(temp);
-
-    return output;
+    output[length] = '\0';
+    free(digits);
 }
 
 int main(int argc, char *argv[]) {
+
     const char *vendor = argv[1];
     const char *type   = argv[2];
     const char *name   = argv[3];
-    char *result = encode_to_base62(vendor, type, name, 16);
 
-    if (result != NULL) {
-        printf("16-Char Base62 Result: %s\n", result);
-        free(result);
-    }
+    unsigned char ns[16];
+    unsigned char uuid[16];
+
+    // Matches: f"{vendor}/{type_name}/{name}" -> 16-char base62
+    size_t len = strlen(vendor) + strlen(type) + strlen(name) + 3;
+    char *input = malloc(len);
+    snprintf(input, len, "%s/%s/%s", vendor, type, name);
+
+    parse_uuid(PRESET_NAMESPACE_STR, ns);
+    make_uuid5(ns, input, uuid);
+
+    char setting_id[17];
+    base62_tail(uuid, 16, setting_id);
+    printf("%s\n", setting_id);
+    free(input);
 
     return 0;
 }
@@ -98,6 +93,8 @@ golden vectors (tests/libslic3r/test_preset_setting_id.cpp) and by every
 filament_id in the tree — never change it.
 """
 digits = []
+const char *PRESET_NAMESPACE_STR   = "00000000-0000-0000-0000-000000000000";
+const char *FILAMENT_NAMESPACE_STR = "00000000-0000-0000-0000-000000000000";
 for _ in range(length):
     digits.append(ALPHABET[n % 62])
     n //= 62

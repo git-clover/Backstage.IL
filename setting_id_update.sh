@@ -17,7 +17,7 @@ if [ $execute = 1001485 ]; then
 			p1=$(printf "$file" | sed "" "s|resources/profiles/||g" | sed "" "s|/|{}|g" | sed "" "s|.json||g")
 			pname=$(grep -E "^([[:blank:]]*)\"name\": \"[^\"]*\"" "$file" | sed -E "" "s|^([[:blank:]]*)\"name\": \"||g" | sed -E '' "s|\",||g" | tr -d '\r')
 			IFS="{}" read -r -a p2 <<< $p1
-			p3=$(scripts/fastest_profile_tool.idolabs generate-standalone --vendor "${p2[0]}" --profile-type "${p2[2]}" --name "$pname")
+			p3=$(scripts/fastest_profile_tool.idolabs "${p2[0]}" "${p2[2]}" "$pname")
 			printf "\033[A\033[2K\r\e[1;32m[$currentPOS/$fileCOUNT0]\e[0m ${p2[0]} / ${p2[2]} / $pname\n"
 			sed -E -i '' "s|^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1\"setting_id\": \"${p3}\"|g" "$file"
 			printf "\"setting_id\": \"${p3}\"\n"
@@ -26,7 +26,7 @@ if [ $execute = 1001485 ]; then
 			p1=$(printf "$file" | sed "s|resources/profiles/||g" | sed "s|/|{}|g" | sed "s|.json||g")
 			pname=$(grep -E "^([[:blank:]]*)\"name\": \"[^\"]*\"" "$file" | sed -E "s|^([[:blank:]]*)\"name\": \"||g" | sed -E "s|\",||g" | tr -d '\r')
 			IFS="{}" read -r -a p2 <<< "$p1"
-			p3=$(scripts/fastest_profile_tool.idolabs generate-standalone --vendor "${p2[0]}" --profile-type "${p2[2]}" --name "$pname")
+			p3=$(scripts/fastest_profile_tool.idolabs "${p2[0]}" "${p2[2]}" "$pname")
 			printf "\033[A\033[2K\r"
 			printf "\033[A\033[2K\r\e[1;32m[$currentPOS/$fileCOUNT0]\e[0m ${p2[0]} / ${p2[2]} / $pname\n"
 			sed -E -i "s|^([[:blank:]]*)\"setting_id\": \"[^\"]*\"|\1\"setting_id\": \"${p3}\"|g" "$file"
@@ -41,9 +41,9 @@ elif [ $execute = '1001485R' ]; then
 		if [ $bsd = 'bsd' ]; then
 			(( currentPOS++ ))
 			p1=$(printf "$file" | sed "" "s|resources/profiles/||g" | sed "" "s|/|{}|g" | sed "" "s|.json||g")
-			IFS="{}" read -r -a p2 <<< $p1
 			pname=$(grep -E "^([[:blank:]]*)\"name\": \"[^\"]*\"" "$file" | sed -E '' "s|^([[:blank:]]*)\"name\": \"||g" | sed -E '' "s|\",||g" | tr -d '\r')
-			p3=$(scripts/fastest_profile_tool.idolabs generate-standalone --vendor "${p2[0]}" --profile-type "${p2[2]}" --name "$pname")
+			IFS="{}" read -r -a p2 <<< $p1
+			p3=$(scripts/fastest_profile_tool.idolabs "${p2[0]}" "${p2[2]}" "$pname")
 			printf "\033[A\033[2K\r\e[1;32m[$currentPOS/$fileCOUNT0]\e[0m ${p2[0]} / ${p2[2]} / $pname\n"
 			sed -E -i '' "s|^([[:blank:]]*)\"setting_id\": \"[^mm]* mm[^\"]*\"|\1\"setting_id\": \"${p3}\"|g" "$file"
 			printf "\"setting_id\": \"${p3}\"\n"
@@ -52,7 +52,7 @@ elif [ $execute = '1001485R' ]; then
 			p1=$(printf "$file" | sed "s|resources/profiles/||g" | sed "s|/|{}|g" | sed "s|.json||g")
 			pname=$(grep -E "^([[:blank:]]*)\"name\": \"[^\"]*\"" "$file" | sed -E "s|^([[:blank:]]*)\"name\": \"||g" | sed -E "s|\",||g" | tr -d '\r')
 			IFS="{}" read -r -a p2 <<< "$p1"
-			p3=$(scripts/fastest_profile_tool.idolabs generate-standalone --vendor "${p2[0]}" --profile-type "${p2[2]}" --name "$pname")
+			p3=$(scripts/fastest_profile_tool.idolabs "${p2[0]}" "${p2[2]}" "$pname")
 			printf "\033[A\033[2K\r"
 			printf "\033[A\033[2K\r\e[1;32m[$currentPOS/$fileCOUNT0]\e[0m ${p2[0]} / ${p2[2]} / $pname\n"
 			sed -E -i "s|^([[:blank:]]*)\"setting_id\": \"[^mm]* mm[^\"]*\"|\1\"setting_id\": \"${p3}\"|g" "$file"
