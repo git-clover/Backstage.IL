@@ -6,6 +6,7 @@
 
 const char CHARSET[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const char *PRESET_NAMESPACE_STR = "c1f4d9e2-7a3b-5c8d-9e0f-1a2b3c4d5e6f";
+const char *FILAID_NAMESPACE_STR = "";
 
 void parse_uuid(const char *uuid_str, unsigned char out[16]) {
     unsigned int bytes[16];
