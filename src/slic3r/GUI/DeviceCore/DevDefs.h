@@ -121,6 +121,7 @@ enum NozzleFlowType : int
     H_FLOW,
     U_FLOW, // TPU 1.75 High Flow
     E_FLOW, // E3D High Flow
+    T_FLOW, // TPU 2.85 mm
 };
 /* 0.2 mm  0.4 mm  0.6 mm 0.8 mm */
 enum NozzleDiameterType : int
