@@ -10139,7 +10139,7 @@ msgstr "AMSと同期"
 
 msgid ""
 "There are some unknown or incompatible filaments mapped to a generic preset.\n"
-"Please update Orca Slicer or restart Orca Slicer to check if there is an update to system presets."
+"Please update or restart Backstage.IL to check if there is an update to system presets."
 msgstr ""
 "一部の不明または互換性のないフィラメントがジェネリックプリセットにマッピングされています。\n"
 "Backstage.ILを更新するか再起動して、システムプリセットの更新を確認してください。"
@@ -14989,8 +14989,8 @@ msgstr "合計ラミング"
 msgid "Ramming line"
 msgstr "ラミング線"
 
-msgid "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Orca Slicer > Preferences"
-msgstr "Orcaはフィラメントの色やフィラメントが変更されるたびにフラッシュ量を再計算します。Orca Slicer > 設定で自動計算を無効にできます"
+msgid "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Backstage.IL > Preferences"
+msgstr "Orcaはフィラメントの色やフィラメントが変更されるたびにフラッシュ量を再計算します。Backstage.IL > 設定で自動計算を無効にできます"
 
 msgid "Flushing volume (mm³) for each filament pair."
 msgstr "各フィラメントペアのフラッシュ量（mm³）。"
@@ -19990,7 +19990,7 @@ msgstr "スパース インフィルのアンカー長さ"
 
 # AI Translated
 msgid ""
-"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
+"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Backstage.IL tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
 "Set this parameter to zero to disable anchoring perimeters connected to a single infill line."
 msgstr ""
 "インフィルラインを、追加の外周の短いセグメントで内周に接続します。パーセント (例: 15%) で指定した場合、インフィルの押出幅に対して計算されます。Backstage.ILは近接する2本のインフィルラインを短い外周セグメントで接続しようとします。infill_anchor_maxより短いそのような外周セグメントが見つからない場合、インフィルラインは片側だけで外周セグメントに接続され、使用される外周セグメントの長さはこのパラメータに制限されますが、anchor_length_maxを超えることはありません。\n"
@@ -20009,7 +20009,7 @@ msgstr "最長インフィルアンカー"
 
 # AI Translated
 msgid ""
-"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
+"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Backstage.IL tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
 "If set to 0, the old algorithm for infill connection will be used, it should create the same result as with 1000 & 0."
 msgstr ""
 "インフィルラインを、追加の外周の短いセグメントで内周に接続します。パーセント (例: 15%) で指定した場合、インフィルの押出幅に対して計算されます。Backstage.ILは近接する2本のインフィルラインを短い外周セグメントで接続しようとします。このパラメータより短いそのような外周セグメントが見つからない場合、インフィルラインは片側だけで外周セグメントに接続され、使用される外周セグメントの長さはinfill_anchorに制限されますが、このパラメータを超えることはありません。\n"

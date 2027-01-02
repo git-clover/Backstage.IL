@@ -10011,10 +10011,10 @@ msgstr "与 AMS 同步耗材丝"
 
 msgid ""
 "There are some unknown or incompatible filaments mapped to a generic preset.\n"
-"Please update Orca Slicer or restart Orca Slicer to check if there is an update to system presets."
+"Please update or restart Backstage.IL to check if there is an update to system presets."
 msgstr ""
 "有一些未知或不兼容的耗材丝映射到通用预设。\n"
-"请更新 Backstage.IL 或重新启动 Backstage.IL 以检查系统预设是否有更新。"
+"请更新或重新启动 Backstage.IL 以检查系统预设是否有更新。"
 
 msgid "Only filament color information has been synchronized from printer."
 msgstr "仅耗材丝颜色信息已从打印机同步。"
@@ -14843,8 +14843,8 @@ msgid "Ramming line"
 msgstr "尖端成型线条"
 
 # AI Translated
-msgid "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Orca Slicer > Preferences"
-msgstr "每次耗材丝颜色或耗材丝发生变化时，Orca 都会重新计算冲刷体积。您可以在 Orca Slicer > 偏好设置 中禁用自动计算"
+msgid "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Backstage.IL > Preferences"
+msgstr "每次耗材丝颜色或耗材丝发生变化时，Orca 都会重新计算冲刷体积。您可以在 Backstage.IL > 偏好设置 中禁用自动计算"
 
 msgid "Flushing volume (mm³) for each filament pair."
 msgstr "在两个耗材丝间切换所需的冲刷体积（mm³）。"
@@ -19692,7 +19692,7 @@ msgstr "稀疏填充锚线长度"
 
 # AI Translated
 msgid ""
-"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
+"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Backstage.IL tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
 "Set this parameter to zero to disable anchoring perimeters connected to a single infill line."
 msgstr ""
 "用一小段附加的墙将填充线连接到内墙。如果以%表示（例如：15%），将根据填充线宽计算。Backstage.IL 会尝试用一小段墙将两条相邻的填充线连接起来。如果找不到短于 infill_anchor_max 的墙段，则填充线只在一侧连接到墙段，所取墙段的长度限制为此参数，但不超过 anchor_length_max。\n"
@@ -19710,7 +19710,7 @@ msgstr "填充锚线的最大长度"
 
 # AI Translated
 msgid ""
-"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
+"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Backstage.IL tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
 "If set to 0, the old algorithm for infill connection will be used, it should create the same result as with 1000 & 0."
 msgstr ""
 "用一小段附加的墙将填充线连接到内墙。如果以%表示（例如：15%），将根据填充线宽计算。Backstage.IL 会尝试用一小段墙将两条相邻的填充线连接起来。如果找不到短于此参数的墙段，则填充线只在一侧连接到墙段，所取墙段的长度限制为 infill_anchor，但不超过此参数。\n"

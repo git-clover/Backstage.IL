@@ -498,7 +498,7 @@ wxString WipingDialog::BuildTextObjStr(bool multi_language)
     const bool lists_toolhead_filaments = !m_table_indices.empty() && m_table_indices.front().size() < m_physical_indices.size();
 
     if (multi_language) {
-        auto_flush_tip = _L("Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Orca Slicer > Preferences");
+        auto_flush_tip = _L("Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Backstage.IL > Preferences");
         volume_desp_panel = _L("Flushing volume (mm³) for each filament pair.");
         if (lists_toolhead_filaments)
             volume_desp_panel += " " + _L("Only filaments that share a toolhead are listed.");
@@ -511,7 +511,7 @@ wxString WipingDialog::BuildTextObjStr(bool multi_language)
         ok_btn_label = _L("OK");
         cancel_btn_label = _L("Cancel");
     } else {
-        auto_flush_tip = "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Orca Slicer > Preferences";
+        auto_flush_tip = "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Backstage.IL > Preferences";
         volume_desp_panel = wxString::FromUTF8("Flushing volume (mm³) for each filament pair.");
         if (lists_toolhead_filaments)
             volume_desp_panel += " Only filaments that share a toolhead are listed.";

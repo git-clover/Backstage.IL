@@ -1,4 +1,4 @@
-#
+# #
 msgid ""
 msgstr ""
 "Project-Id-Version: orcaslicerua\n"
@@ -9911,7 +9911,7 @@ msgstr "Синхронізація ниток з AMS"
 # AI Translated
 msgid ""
 "There are some unknown or incompatible filaments mapped to a generic preset.\n"
-"Please update Orca Slicer or restart Orca Slicer to check if there is an update to system presets."
+"Please update or restart Backstage.IL to check if there is an update to system presets."
 msgstr ""
 "Деякі невідомі або несумісні філаменти зіставлено із загальним пресетом.\n"
 "Оновіть Backstage.IL або перезапустіть його, щоб перевірити наявність оновлень системних пресетів."
@@ -14735,8 +14735,8 @@ msgid "Ramming line"
 msgstr "Лінія раммінгу"
 
 # AI Translated
-msgid "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Orca Slicer > Preferences"
-msgstr "Orca перераховуватиме ваші обʼєми промивки щоразу, коли змінюється колір філаментів або самі філаменти. Ви можете вимкнути автоматичний розрахунок в Orca Slicer > Параметри"
+msgid "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Backstage.IL > Preferences"
+msgstr "Orca перераховуватиме ваші обʼєми промивки щоразу, коли змінюється колір філаментів або самі філаменти. Ви можете вимкнути автоматичний розрахунок в Backstage.IL > Параметри"
 
 msgid "Flushing volume (mm³) for each filament pair."
 msgstr "Обʼєм промивки (мм³) для кожної пари філаментів."
@@ -19533,7 +19533,7 @@ msgid "Sparse infill anchor length"
 msgstr "Довжина прив’язки часткового заповнення"
 
 msgid ""
-"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
+"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Backstage.IL tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
 "Set this parameter to zero to disable anchoring perimeters connected to a single infill line."
 msgstr ""
 "Зʼєднайте лінію заповнення з внутрішнім периметром із коротким сегментомдодаткового периметра. Якщо воно виражено у відсотках (наприклад, 15%), воно розраховується за шириною екструзії заповнення. Backstage.IL намагається зʼєднати Дві близькі лінії заповнення з коротким сегментом периметра. Якщо такий сегмент периметра коротше infill_anchor_max не знайдено, лінія заповнення зʼєднується з сегментом периметра лише з одного боку, і довжина взятого сегменту периметра обмежена цим параметром, але не більше anchor_length_max.\n"
@@ -19549,7 +19549,7 @@ msgid "Maximum length of the infill anchor"
 msgstr "Максимальна довжина прив’язки заповнення"
 
 msgid ""
-"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
+"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Backstage.IL tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
 "If set to 0, the old algorithm for infill connection will be used, it should create the same result as with 1000 & 0."
 msgstr ""
 "Зʼєднайте лінію заповнення з внутрішнім периметром із коротким сегментомдодаткового периметра. Якщо воно виражено у відсотках (наприклад, 15%), воно розраховується за шириною екструзії заповнення. Backstage.IL намагається зʼєднати Дві близькі лінії заповнення з коротким сегментом периметра. Якщо такий сегмент периметра коротший за цей параметр не знайдено, лінія заповнення зʼєднується з сегментом периметра лише з одного боку, і довжина взятого сегмент периметра обмежений infill_anchor, але не довшим за цей параметр.\n"

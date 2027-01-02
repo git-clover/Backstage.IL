@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: OrcaSlicer\n"
+"Project-Id-Version: Backstage.IL\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-17 13:42+0100\n"
 "PO-Revision-Date: 2026-12-20 12:00+0100\n"
@@ -2804,10 +2804,10 @@ msgstr "Un certificado TLS/CA ausente ou danado en 'printer.cer' tamén pode cau
 
 # AI Translated
 msgid ""
-"Orca Slicer requires the Microsoft WebView2 Runtime to operate certain features.\n"
+"Backstage.IL requires the Microsoft WebView2 Runtime to operate certain features.\n"
 "Click Yes to install it now."
 msgstr ""
-"Orca Slicer necesita o Microsoft WebView2 Runtime para que funcionen algunhas operacións.\n"
+"Backstage.IL necesita o Microsoft WebView2 Runtime para que funcionen algunhas operacións.\n"
 "Prema Si para instalalo agora."
 
 # AI Translated
@@ -2819,11 +2819,11 @@ msgstr "WebView2 Runtime"
 msgid ""
 "The Microsoft WebView2 Runtime could not be installed.\n"
 "Some features, including the setup wizard, may appear blank until it is installed.\n"
-"Please install it manually from %1% and restart Orca Slicer."
+"Please install it manually from %1% and restart Backstage.IL."
 msgstr ""
 "Non se puido instalar o Microsoft WebView2 Runtime.\n"
 "Algunhas operacións, como o asistente de configuración, poden aparecer en branco ata que se instale.\n"
-"Instáleo manualmente desde %1% e reinicie Orca Slicer."
+"Instáleo manualmente desde %1% e reinicie Backstage.IL."
 
 # AI Translated
 #, possible-c-format, possible-boost-format
@@ -2969,8 +2969,8 @@ msgid "Open Project"
 msgstr "Abrir proxecto"
 
 # AI Translated
-msgid "The version of Orca Slicer is too low and needs to be updated to the latest version before it can be used normally."
-msgstr "A versión de Orca Slicer é demasiado antiga e hai que actualizala á última versión antes de poder usala con normalidade."
+msgid "The version of Backstage.IL is too low and needs to be updated to the latest version before it can be used normally."
+msgstr "A versión de Backstage.IL é demasiado antiga e hai que actualizala á última versión antes de poder usala con normalidade."
 
 # AI Translated
 msgid "Cloud sync conflict:"
@@ -3243,8 +3243,8 @@ msgstr "Quitouse %s."
 
 # AI Translated
 #, possible-c-format, possible-boost-format
-msgid "Switching Orca Slicer to language %s failed."
-msgstr "Non se puido cambiar Orca Slicer á lingua %s."
+msgid "Switching Backstage.IL to language %s failed."
+msgstr "Non se puido cambiar Backstage.IL á lingua %s."
 
 # AI Translated
 msgid ""
@@ -3259,8 +3259,8 @@ msgid "Application will close."
 msgstr "A aplicación pecharase."
 
 # AI Translated
-msgid "Orca Slicer - Switching language failed"
-msgstr "Orca Slicer - Non se puido cambiar a lingua"
+msgid "Backstage.IL - Switching language failed"
+msgstr "Backstage.IL - Non se puido cambiar a lingua"
 
 # AI Translated
 msgid "*"
@@ -3357,8 +3357,8 @@ msgid "Rename"
 msgstr "Renomear"
 
 # AI Translated
-msgid "Orca Slicer GUI initialization failed"
-msgstr "Fallou a inicialización da interface gráfica de Orca Slicer"
+msgid "Backstage.IL GUI initialization failed"
+msgstr "Fallou a inicialización da interface gráfica de Backstage.IL"
 
 # AI Translated
 #, possible-boost-format
@@ -5558,16 +5558,16 @@ msgid "License"
 msgstr "Licenza"
 
 # AI Translated
-msgid "Orca Slicer is licensed under "
-msgstr "Orca Slicer distribúese baixo a licenza "
+msgid "Backstage.IL is licensed under "
+msgstr "Backstage.IL distribúese baixo a licenza "
 
 # AI Translated
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, versión 3"
 
 # AI Translated
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer está baseado en PrusaSlicer e BambuStudio"
+msgid "Backstage.IL is based on PrusaSlicer and BambuStudio"
+msgstr "Backstage.IL está baseado en PrusaSlicer e BambuStudio"
 
 # AI Translated
 msgid "Libraries"
@@ -9694,11 +9694,11 @@ msgstr "Descargando Virtual Camera Tools"
 # AI Translated
 msgid ""
 "Another virtual camera is running.\n"
-"Orca Slicer supports only a single virtual camera.\n"
+"Backstage.IL supports only a single virtual camera.\n"
 "Do you want to stop this virtual camera?"
 msgstr ""
 "Hai outra cámara virtual en execución.\n"
-"Orca Slicer só admite unha única cámara virtual.\n"
+"Backstage.IL só admite unha única cámara virtual.\n"
 "Desexa deter esta cámara virtual?"
 
 # AI Translated
@@ -9847,8 +9847,8 @@ msgid "Failed to parse model information."
 msgstr "Non se puido analizar a información do modelo."
 
 # AI Translated
-msgid "The .gcode.3mf file contains no G-code data. Please slice it with Orca Slicer and export a new .gcode.3mf file."
-msgstr "O ficheiro .gcode.3mf non contén datos de G-code. Lamíneo con Orca Slicer e exporte un novo ficheiro .gcode.3mf."
+msgid "The .gcode.3mf file contains no G-code data. Please slice it with Backstage.IL and export a new .gcode.3mf file."
+msgstr "O ficheiro .gcode.3mf non contén datos de G-code. Lamíneo con Backstage.IL e exporte un novo ficheiro .gcode.3mf."
 
 # AI Translated
 #, possible-c-format, possible-boost-format
@@ -10545,8 +10545,8 @@ msgid "The 3MF file version is in Beta and it is newer than the current OrcaSlic
 msgstr "A versión do ficheiro 3MF está en beta e é máis recente que a versión actual de OrcaSlicer."
 
 # AI Translated
-msgid "If you would like to try Orca Slicer Beta, you may click to"
-msgstr "Se quere probar Orca Slicer Beta, pode premer para"
+msgid "If you would like to try Backstage.IL Beta, you may click to"
+msgstr "Se quere probar Backstage.IL Beta, pode premer para"
 
 # AI Translated
 msgid "Download Beta Version"
@@ -11838,10 +11838,10 @@ msgstr "Sincronizar os filamentos co AMS"
 # AI Translated
 msgid ""
 "There are some unknown or incompatible filaments mapped to a generic preset.\n"
-"Please update Orca Slicer or restart Orca Slicer to check if there is an update to system presets."
+"Please update or restart Backstage.IL to check if there is an update to system presets."
 msgstr ""
 "Hai algúns filamentos descoñecidos ou incompatibles asignados ao perfil xenérico.\n"
-"Actualice Orca Slicer ou reinície Orca Slicer para comprobar se hai unha actualización dos perfís do sistema."
+"Actualice ou reinície Backstage.IL para comprobar se hai unha actualización dos perfís do sistema."
 
 # AI Translated
 msgid "Only filament color information has been synchronized from printer."
@@ -11875,7 +11875,7 @@ msgid "Restore"
 msgstr "Restaurar"
 
 # AI Translated
-msgid "The current heatbed temperature is relatively high. The nozzle may clog when printing this filament in a closed environment. Please open the front door and/or remove the upper glass."
+msgid "The current heatbed temperature is relatively high. The nozzle may clog when printing this filament in a closed environmentupdate or restart. Please open the front door and/or remove the upper glass."
 msgstr "A temperatura actual da cama quente é relativamente alta. A boquilla pode obstruírse ao imprimir este filamento nun espazo pechado. Abra a porta frontal e/ou retire o vidro superior."
 
 # AI Translated
@@ -12430,8 +12430,8 @@ msgid "Download failed; unknown file format."
 msgstr "Fallou a descarga; formato de ficheiro descoñecido."
 
 # AI Translated
-msgid "Importing to Orca Slicer failed. Please download the file and manually import it."
-msgstr "Fallou a importación en Orca Slicer. Descargue o ficheiro e impórteo manualmente."
+msgid "Importing to Backstage.IL failed. Please download the file and manually import it."
+msgstr "Fallou a importación en Backstage.IL. Descargue o ficheiro e impórteo manualmente."
 
 # AI Translated
 msgid "Downloading project..."
@@ -15391,8 +15391,8 @@ msgid "The selected printer is incompatible with the chosen printer presets."
 msgstr "A impresora seleccionada é incompatible cos perfís de impresora escollidos."
 
 # AI Translated
-msgid "The printer is required to be on the same LAN as Orca Slicer."
-msgstr "A impresora ten que estar na mesma LAN ca Orca Slicer."
+msgid "The printer is required to be on the same LAN as Backstage.IL."
+msgstr "A impresora ten que estar na mesma LAN ca Backstage.IL."
 
 # AI Translated
 msgid "The printer does not support sending to printer storage."
@@ -17319,8 +17319,8 @@ msgid "Ramming line"
 msgstr "Liña de ramming"
 
 # AI Translated
-msgid "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Orca Slicer > Preferences"
-msgstr "Orca recalculará os volumes de purga cada vez que cambie a cor dos filamentos ou os propios filamentos. Pode desactivar o cálculo automático en Orca Slicer > Preferencias"
+msgid "Orca would re-calculate your flushing volumes every time the filament colors changed or filaments changed. You could disable the auto-calculate in Backstage.IL > Preferences"
+msgstr "Orca recalculará os volumes de purga cada vez que cambie a cor dos filamentos ou os propios filamentos. Pode desactivar o cálculo automático en Backstage.IL > Preferencias"
 
 # AI Translated
 msgid "Flushing volume (mm³) for each filament pair."
@@ -17388,12 +17388,12 @@ msgid "Custom"
 msgstr "Personalizada"
 
 # AI Translated
-msgid "Welcome to Orca Slicer"
-msgstr "Benvido a Orca Slicer"
+msgid "Welcome to Backstage.IL"
+msgstr "Benvido a Backstage.IL"
 
 # AI Translated
-msgid "Orca Slicer will be set up in several steps. Let's start!"
-msgstr "Orca Slicer configurarase en varios pasos. Comecemos!"
+msgid "Backstage.IL will be set up in several steps. Let's start!"
+msgstr "Backstage.IL configurarase en varios pasos. Comecemos!"
 
 # AI Translated
 msgid "Get Started"
@@ -17755,8 +17755,8 @@ msgid "Network plug-in update"
 msgstr "Actualización do complemento de rede"
 
 # AI Translated
-msgid "Click OK to update the Network plug-in now. If a file is in use, the update will be applied the next time Orca Slicer launches."
-msgstr "Prema Aceptar para actualizar agora o complemento de rede. Se hai un ficheiro en uso, a actualización aplicarase a próxima vez que se inicie Orca Slicer."
+msgid "Click OK to update the Network plug-in now. If a file is in use, the update will be applied the next time Backstage.IL launches."
+msgstr "Prema Aceptar para actualizar agora o complemento de rede. Se hai un ficheiro en uso, a actualización aplicarase a próxima vez que se inicie Backstage.IL."
 
 # AI Translated
 msgid "A new Network plug-in is available. Do you want to install it?"
@@ -17768,8 +17768,8 @@ msgid "A new Network plug-in (%s) is available. Do you want to install it?"
 msgstr "Hai dispoñible un novo complemento de rede (%s). Desexa instalalo?"
 
 # AI Translated
-msgid "New version of Orca Slicer"
-msgstr "Nova versión de Orca Slicer"
+msgid "New version of Backstage.IL"
+msgstr "Nova versión de Backstage.IL"
 
 # AI Translated
 msgid "Check on Microsoft Store"
@@ -17805,8 +17805,8 @@ msgid "Try the following methods to update the connection parameters and reconne
 msgstr "Probe os seguintes métodos para actualizar os parámetros de conexión e volver conectar coa impresora."
 
 # AI Translated
-msgid "1. Please confirm Orca Slicer and your printer are in the same LAN."
-msgstr "1. Confirme que Orca Slicer e a impresora están na mesma LAN."
+msgid "1. Please confirm Backstage.IL and your printer are in the same LAN."
+msgstr "1. Confirme que Backstage.IL e a impresora están na mesma LAN."
 
 # AI Translated
 msgid "2. If the IP and Access Code below are different from the actual values on your printer, please correct them."
@@ -17989,8 +17989,8 @@ msgid "An important update was detected and needs to be run before printing can 
 msgstr "Detectouse unha actualización importante que debe executarse antes de continuar a impresión. Desexa actualizar agora? Tamén pode actualizar máis tarde desde 'Actualizar o firmware'."
 
 # AI Translated
-msgid "The firmware version is abnormal. Repairing and updating are required before printing. Do you want to update now? You can also update later on the printer or update next time you start Orca Slicer."
-msgstr "A versión do firmware é anómala. É necesario reparala e actualizala antes de imprimir. Desexa actualizar agora? Tamén pode actualizar máis tarde na impresora ou a próxima vez que inicie Orca Slicer."
+msgid "The firmware version is abnormal. Repairing and updating are required before printing. Do you want to update now? You can also update later on the printer or update next time you start Backstage.IL."
+msgstr "A versión do firmware é anómala. É necesario reparala e actualizala antes de imprimir. Desexa actualizar agora? Tamén pode actualizar máis tarde na impresora ou a próxima vez que inicie Backstage.IL."
 
 # AI Translated
 msgid "Extension Board"
@@ -19066,8 +19066,8 @@ msgid "Use 3MF instead of G-code"
 msgstr "Usar 3MF en lugar de G-code"
 
 # AI Translated
-msgid "Enable this if the printer accepts a 3MF file as the print job. When enabled, Orca Slicer sends the sliced file as a .gcode.3mf, instead of a plain .gcode file."
-msgstr "Active esta opción se a impresora acepta un ficheiro 3MF como traballo de impresión. Cando está activada, Orca Slicer envía o ficheiro laminado como .gcode.3mf en lugar dun ficheiro .gcode simple."
+msgid "Enable this if the printer accepts a 3MF file as the print job. When enabled, Backstage.IL sends the sliced file as a .gcode.3mf, instead of a plain .gcode file."
+msgstr "Active esta opción se a impresora acepta un ficheiro 3MF como traballo de impresión. Cando está activada, Backstage.IL envía o ficheiro laminado como .gcode.3mf en lugar dun ficheiro .gcode simple."
 
 # AI Translated
 msgid "Printer Agent"
@@ -19082,8 +19082,8 @@ msgid "Hostname, IP or URL"
 msgstr "Nome do servidor, IP ou URL"
 
 # AI Translated
-msgid "Orca Slicer can upload G-code files to a printer host. This field should contain the hostname, IP address or URL of the printer host instance. Print host behind HAProxy with basic auth enabled can be accessed by putting the user name and password into the URL in the following format: https://username:password@your-octopi-address/"
-msgstr "Orca Slicer pode cargar ficheiros G-code nun servidor de impresión. Este campo debe conter o nome do servidor, o enderezo IP ou o URL da instancia do servidor de impresión. Pódese acceder a un servidor de impresión detrás de HAProxy coa autenticación básica activada poñendo o nome de usuario e o contrasinal no URL co seguinte formato: https://username:password@your-octopi-address/"
+msgid "Backstage.IL can upload G-code files to a printer host. This field should contain the hostname, IP address or URL of the printer host instance. Print host behind HAProxy with basic auth enabled can be accessed by putting the user name and password into the URL in the following format: https://username:password@your-octopi-address/"
+msgstr "Backstage.IL pode cargar ficheiros G-code nun servidor de impresión. Este campo debe conter o nome do servidor, o enderezo IP ou o URL da instancia do servidor de impresión. Pódese acceder a un servidor de impresión detrás de HAProxy coa autenticación básica activada poñendo o nome de usuario e o contrasinal no URL co seguinte formato: https://username:password@your-octopi-address/"
 
 # AI Translated
 msgid "Device UI"
@@ -19098,8 +19098,8 @@ msgid "API Key / Password"
 msgstr "Clave API / Contrasinal"
 
 # AI Translated
-msgid "Orca Slicer can upload G-code files to a printer host. This field should contain the API Key or the password required for authentication."
-msgstr "Orca Slicer pode cargar ficheiros G-code nun servidor de impresión. Este campo debe conter a clave API ou o contrasinal necesario para a autenticación."
+msgid "Backstage.IL can upload G-code files to a printer host. This field should contain the API Key or the password required for authentication."
+msgstr "Backstage.IL pode cargar ficheiros G-code nun servidor de impresión. Este campo debe conter a clave API ou o contrasinal necesario para a autenticación."
 
 # AI Translated
 msgid "Serial Number"
@@ -21218,8 +21218,8 @@ msgid "Minimal purge on wipe tower"
 msgstr "Purga mínima na torre de purga"
 
 # AI Translated
-msgid "After a tool change, the exact position of the newly loaded filament inside the nozzle may not be known, and the filament pressure is likely not yet stable. Before purging the print head into an infill or a sacrificial object, Orca Slicer will always prime this amount of material into the wipe tower to produce successive infill or sacrificial object extrusions reliably."
-msgstr "Despois dun cambio de ferramenta, pode non coñecerse a posición exacta do filamento recén cargado dentro da boquilla, e é probable que a presión do filamento aínda non sexa estable. Antes de purgar o cabezal de impresión nun recheo ou nun obxecto de sacrificio, Orca Slicer sempre cebará esta cantidade de material na torre de purga para producir de forma fiable as extrusións seguintes de recheo ou de obxecto de sacrificio."
+msgid "After a tool change, the exact position of the newly loaded filament inside the nozzle may not be known, and the filament pressure is likely not yet stable. Before purging the print head into an infill or a sacrificial object, Backstage.IL will always prime this amount of material into the wipe tower to produce successive infill or sacrificial object extrusions reliably."
+msgstr "Despois dun cambio de ferramenta, pode non coñecerse a posición exacta do filamento recén cargado dentro da boquilla, e é probable que a presión do filamento aínda non sexa estable. Antes de purgar o cabezal de impresión nun recheo ou nun obxecto de sacrificio, Backstage.IL sempre cebará esta cantidade de material na torre de purga para producir de forma fiable as extrusións seguintes de recheo ou de obxecto de sacrificio."
 
 # AI Translated
 msgid "Wipe tower cooling"
@@ -22719,10 +22719,10 @@ msgstr "Lonxitude da ancoraxe do recheo de baixa densidade"
 
 # AI Translated
 msgid ""
-"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
+"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Backstage.IL tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than infill_anchor_max is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to this parameter, but no longer than anchor_length_max.\n"
 "Set this parameter to zero to disable anchoring perimeters connected to a single infill line."
 msgstr ""
-"Conecta unha liña de recheo a un perímetro interno cun segmento curto dun perímetro adicional. Se se expresa como porcentaxe (exemplo: 15%), calcúlase sobre a largura de extrusión do recheo. Orca Slicer tenta conectar dúas liñas de recheo próximas a un segmento de perímetro curto. Se non se atopa ningún segmento de perímetro máis curto ca infill_anchor_max, a liña de recheo conéctase a un segmento de perímetro só nun lado e a lonxitude do segmento de perímetro tomado limítase a este parámetro, pero nunca máis longo ca anchor_length_max.\n"
+"Conecta unha liña de recheo a un perímetro interno cun segmento curto dun perímetro adicional. Se se expresa como porcentaxe (exemplo: 15%), calcúlase sobre a largura de extrusión do recheo. Backstage.IL tenta conectar dúas liñas de recheo próximas a un segmento de perímetro curto. Se non se atopa ningún segmento de perímetro máis curto ca infill_anchor_max, a liña de recheo conéctase a un segmento de perímetro só nun lado e a lonxitude do segmento de perímetro tomado limítase a este parámetro, pero nunca máis longo ca anchor_length_max.\n"
 "Estableza este parámetro en cero para desactivar os perímetros de ancoraxe conectados a unha única liña de recheo."
 
 # AI Translated
@@ -22739,10 +22739,10 @@ msgstr "Lonxitude máxima da ancoraxe do recheo"
 
 # AI Translated
 msgid ""
-"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Orca Slicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
+"Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%) it is calculated over infill extrusion width. Backstage.IL tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than this parameter is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to infill_anchor, but no longer than this parameter.\n"
 "If set to 0, the old algorithm for infill connection will be used, it should create the same result as with 1000 & 0."
 msgstr ""
-"Conecta unha liña de recheo a un perímetro interno cun segmento curto dun perímetro adicional. Se se expresa como porcentaxe (exemplo: 15%), calcúlase sobre a largura de extrusión do recheo. Orca Slicer tenta conectar dúas liñas de recheo próximas a un segmento de perímetro curto. Se non se atopa ningún segmento de perímetro máis curto ca este parámetro, a liña de recheo conéctase a un segmento de perímetro só nun lado e a lonxitude do segmento de perímetro tomado limítase a infill_anchor, pero nunca máis longo ca este parámetro.\n"
+"Conecta unha liña de recheo a un perímetro interno cun segmento curto dun perímetro adicional. Se se expresa como porcentaxe (exemplo: 15%), calcúlase sobre a largura de extrusión do recheo. Backstage.IL tenta conectar dúas liñas de recheo próximas a un segmento de perímetro curto. Se non se atopa ningún segmento de perímetro máis curto ca este parámetro, a liña de recheo conéctase a un segmento de perímetro só nun lado e a lonxitude do segmento de perímetro tomado limítase a infill_anchor, pero nunca máis longo ca este parámetro.\n"
 "Se se establece en 0, usarase o algoritmo antigo de conexión do recheo, que debería crear o mesmo resultado que con 1000 e 0."
 
 # AI Translated
@@ -23484,8 +23484,8 @@ msgid "Host Type"
 msgstr "Tipo de host"
 
 # AI Translated
-msgid "Orca Slicer can upload G-code files to a printer host. This field must contain the kind of the host."
-msgstr "Orca Slicer pode enviar ficheiros G-code a un host de impresora. Este campo debe conter o tipo de host."
+msgid "Backstage.IL can upload G-code files to a printer host. This field must contain the kind of the host."
+msgstr "Backstage.IL pode enviar ficheiros G-code a un host de impresora. Este campo debe conter o tipo de host."
 
 # AI Translated
 msgid "Nozzle volume"
@@ -23671,8 +23671,8 @@ msgstr ""
 "Non se recomenda usar o recheo en raio xunto con esta opción, xa que hai pouco recheo no que ancorar os perímetros adicionais."
 
 # AI Translated
-msgid "If you want to process the output G-code through custom scripts, just list their absolute paths here. Separate multiple scripts with a semicolon. Scripts will be passed the absolute path to the G-code file as the first argument, and they can access the Orca Slicer config settings by reading environment variables."
-msgstr "Se quere procesar o G-code de saída mediante scripts personalizados, indique aquí as súas rutas absolutas. Separe varios scripts cun punto e coma. Os scripts recibirán como primeiro argumento a ruta absoluta ao ficheiro G-code e poden acceder á configuración de Orca Slicer lendo variables de contorno."
+msgid "If you want to process the output G-code through custom scripts, just list their absolute paths here. Separate multiple scripts with a semicolon. Scripts will be passed the absolute path to the G-code file as the first argument, and they can access the Backstage.IL config settings by reading environment variables."
+msgstr "Se quere procesar o G-code de saída mediante scripts personalizados, indique aquí as súas rutas absolutas. Separe varios scripts cun punto e coma. Os scripts recibirán como primeiro argumento a ruta absoluta ao ficheiro G-code e poden acceder á configuración de Backstage.IL lendo variables de contorno."
 
 # AI Translated
 msgid "Change extrusion role G-code (process)"
@@ -39643,32 +39643,32 @@ msgstr "• %1% — %2%: %3%"
 # AI Translated
 #, possible-boost-format
 msgid ""
-"The following settings refer to plugins Orca Slicer can't identify on this computer:\n"
+"The following settings refer to plugins Backstage.IL can't identify on this computer:\n"
 "\n"
 "%1%\n"
 "\n"
-"If you save anyway, the preset won't keep the plugin references for these settings. On another computer, Orca Slicer won't know which plugins to offer, and the settings may not work there."
+"If you save anyway, the preset won't keep the plugin references for these settings. On another computer, Backstage.IL won't know which plugins to offer, and the settings may not work there."
 msgstr ""
-"Os seguintes axustes fan referencia a complementos que Orca Slicer non pode identificar neste equipo:\n"
+"Os seguintes axustes fan referencia a complementos que Backstage.IL non pode identificar neste equipo:\n"
 "\n"
 "%1%\n"
 "\n"
-"Se garda de todos os xeitos, o perfil non conservará as referencias aos complementos destes axustes. Noutro equipo, Orca Slicer non saberá que complementos ofrecer e é posible que os axustes non funcionen alí."
+"Se garda de todos os xeitos, o perfil non conservará as referencias aos complementos destes axustes. Noutro equipo, Backstage.IL non saberá que complementos ofrecer e é posible que os axustes non funcionen alí."
 
 # AI Translated
 #, possible-boost-format
 msgid ""
-"The following settings refer to plugins Orca Slicer can't identify on this computer:\n"
+"The following settings refer to plugins Backstage.IL can't identify on this computer:\n"
 "\n"
 "%1%\n"
 "\n"
-"If you save anyway, the project won't keep the plugin references for these settings. On another computer, Orca Slicer won't know which plugins to offer, and the settings may not work there."
+"If you save anyway, the project won't keep the plugin references for these settings. On another computer, Backstage.IL won't know which plugins to offer, and the settings may not work there."
 msgstr ""
-"Os seguintes axustes fan referencia a complementos que Orca Slicer non pode identificar neste equipo:\n"
+"Os seguintes axustes fan referencia a complementos que Backstage.IL non pode identificar neste equipo:\n"
 "\n"
 "%1%\n"
 "\n"
-"Se garda de todos os xeitos, o proxecto non conservará as referencias aos complementos destes axustes. Noutro equipo, Orca Slicer non saberá que complementos ofrecer e é posible que os axustes non funcionen alí."
+"Se garda de todos os xeitos, o proxecto non conservará as referencias aos complementos destes axustes. Noutro equipo, Backstage.IL non saberá que complementos ofrecer e é posible que os axustes non funcionen alí."
 
 # AI Translated
 msgid "Plugin Not Identified"
@@ -39681,17 +39681,17 @@ msgstr "Gardar de todos os xeitos"
 # AI Translated
 #, possible-boost-format
 msgid ""
-"The presets being saved refer to plugins Orca Slicer can't identify on this computer:\n"
+"The presets being saved refer to plugins Backstage.IL can't identify on this computer:\n"
 "\n"
 "%1%\n"
 "\n"
-"If you save anyway, the presets won't keep the plugin references for these settings. On another computer, Orca Slicer won't know which plugins to offer, and the settings may not work there."
+"If you save anyway, the presets won't keep the plugin references for these settings. On another computer, Backstage.IL won't know which plugins to offer, and the settings may not work there."
 msgstr ""
-"Os perfís que se están a gardar fan referencia a complementos que Orca Slicer non pode identificar neste equipo:\n"
+"Os perfís que se están a gardar fan referencia a complementos que Backstage.IL non pode identificar neste equipo:\n"
 "\n"
 "%1%\n"
 "\n"
-"Se garda de todos os xeitos, os perfís non conservarán as referencias aos complementos destes axustes. Noutro equipo, Orca Slicer non saberá que complementos ofrecer e é posible que os axustes non funcionen alí."
+"Se garda de todos os xeitos, os perfís non conservarán as referencias aos complementos destes axustes. Noutro equipo, Backstage.IL non saberá que complementos ofrecer e é posible que os axustes non funcionen alí."
 
 # AI Translated
 msgctxt "Texture Displacement"
@@ -44033,10 +44033,10 @@ msgstr ""
 
 # AI Translated
 #: resources/data/hints.ini: [hint:How to use keyboard shortcuts]
-msgid "How to use keyboard shortcuts\nDid you know that Orca Slicer offers a wide range of keyboard shortcuts and 3D scene operations?"
+msgid "How to use keyboard shortcuts\nDid you know that Backstage.IL offers a wide range of keyboard shortcuts and 3D scene operations?"
 msgstr ""
 "Como usar os atallos de teclado\n"
-"Sabía que Orca Slicer ofrece unha ampla gama de atallos de teclado e operacións na escena 3D?"
+"Sabía que Backstage.IL ofrece unha ampla gama de atallos de teclado e operacións na escena 3D?"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Reverse on even]
@@ -44096,10 +44096,10 @@ msgstr ""
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Search Functionality]
-msgid "Search Functionality\nDid you know that you use the Search tool to quickly find a specific Orca Slicer setting?"
+msgid "Search Functionality\nDid you know that you use the Search tool to quickly find a specific Backstage.IL setting?"
 msgstr ""
 "Función de busca\n"
-"Sabía que pode usar a ferramenta de busca para atopar rapidamente un axuste concreto de Orca Slicer?"
+"Sabía que pode usar a ferramenta de busca para atopar rapidamente un axuste concreto de Backstage.IL?"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Simplify Model]
@@ -44124,18 +44124,18 @@ msgstr ""
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Subtract a Part]
-msgid "Subtract a Part\nDid you know that you can subtract one mesh from another using the Negative part modifier? That way you can, for example, create easily resizable holes directly in Orca Slicer."
+msgid "Subtract a Part\nDid you know that you can subtract one mesh from another using the Negative part modifier? That way you can, for example, create easily resizable holes directly in Backstage.IL."
 msgstr ""
 "Restar unha peza\n"
-"Sabía que pode restar unha malla doutra usando o modificador Peza negativa? Deste xeito pode, por exemplo, crear buratos facilmente redimensionables directamente en Orca Slicer."
+"Sabía que pode restar unha malla doutra usando o modificador Peza negativa? Deste xeito pode, por exemplo, crear buratos facilmente redimensionables directamente en Backstage.IL."
 
 # AI Translated
 #: resources/data/hints.ini: [hint:STEP]
-msgid "STEP\nDid you know that you can improve your print quality by slicing a STEP file instead of an STL?\nOrca Slicer supports slicing STEP files, providing smoother results than a lower resolution STL. Give it a try!"
+msgid "STEP\nDid you know that you can improve your print quality by slicing a STEP file instead of an STL?\nBackstage.IL supports slicing STEP files, providing smoother results than a lower resolution STL. Give it a try!"
 msgstr ""
 "STEP\n"
 "Sabía que pode mellorar a calidade de impresión laminando un ficheiro STEP en lugar dun STL?\n"
-"Orca Slicer admite o laminado de ficheiros STEP, o que proporciona resultados máis suaves ca un STL de menor resolución. Próbeo!"
+"Backstage.IL admite o laminado de ficheiros STEP, o que proporciona resultados máis suaves ca un STL de menor resolución. Próbeo!"
 
 # AI Translated
 #: resources/data/hints.ini: [hint:Z seam location]

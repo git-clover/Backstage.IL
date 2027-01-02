@@ -591,7 +591,7 @@ std::vector<Preference> build_table()
     // Ordered by risk: Stable, Pre-Release. The stored value is the key, never the index.
     Preference& update_channel = t.choice("update_channel", L("Update channel"),
                                           {{"stable", L("Stable")}, {"prerelease", L("Pre-Release")}},
-                                          {L("Choose which releases Orca Slicer offers as updates.")});
+                                          {L("Choose which releases Backstage.IL offers as updates.")});
     update_channel.shown       = not_in_store_package;
     // TRN %1% is the key of a setting of the Preferences dialog; the sentence says why a script may not change it.
     update_channel.refused = L(
